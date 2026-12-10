@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operation: Cozy Toes — 8-Bit Bio-Lab White Elephant</title>
+  <meta name="description" content="An 8-bit animated White Elephant holiday party game set in a nerdy biology lab breakroom." />
+  <style>
+    :root {
+      --background: #101322;
+      --card: #181d33;
+      --border: #2e365c;
+      --foreground: #f2f5ff;
+      --muted-foreground: #9da8cc;
+      --primary: #e03c4b;
+      --primary-foreground: #ffffff;
+      --secondary: #242b4a;
+      --secondary-foreground: #eef2ff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; line-height: 1.45; }
+    h1, h2, p { margin: 0; }
+    button { font: inherit; color: inherit; background: transparent; border: 0; }
+    .pixel-canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+    .retro-font { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; letter-spacing: 0.03em; }
+    .pixel-btn { box-shadow: inset 0 -3px 0 rgba(0,0,0,.28), inset 0 2px 0 rgba(255,255,255,.16); transition: transform 80ms ease, filter 120ms ease; }
+    .pixel-btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .pixel-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 -1px 0 rgba(0,0,0,.28); }
+    .pixel-btn:disabled { opacity: .45; cursor: not-allowed; }
+    @keyframes subtlePulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
+    .pulse-cta { animation: subtlePulse 1.6s ease-in-out infinite; }
+    .crt-scanlines { background: repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0, rgba(0,0,0,.07) 1px, transparent 1px, transparent 3px); pointer-events: none; }
+
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+    .min-h-screen { min-height: 100vh; }
+    .w-full { width: 100%; }
+    .w-2 { width: 0.5rem; }
+    .h-full { height: 100%; }
+    .h-7 { height: 1.75rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-sm { max-width: 24rem; }
+    .max-h-56 { max-height: 14rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .m-0 { margin: 0; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .p-0 { padding: 0; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pb-1\.5 { padding-bottom: 0.375rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pl-2 { padding-left: 0.5rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-0 { top: 0; }
+    .bottom-0 { bottom: 0; }
+    .top-2 { top: 0.5rem; }
+    .left-2 { left: 0.5rem; }
+    .right-2 { right: 0.5rem; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .select-none { user-select: none; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-snug { line-height: 1.375; }
+    .text-xs { font-size: 0.75rem; line-height: 1.1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .antialiased { -webkit-font-smoothing: antialiased; }
+    .transition { transition: all 150ms ease; }
+    .rounded { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .border { border: 1px solid var(--border); }
+    .border-2 { border: 2px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-l-2 { border-left-width: 2px; border-left-style: solid; }
+    .border-x-2 { border-left-width: 2px; border-right-width: 2px; border-left-style: solid; border-right-style: solid; }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+    .shadow-md { box-shadow: 0 4px 10px rgba(0,0,0,.45); }
+    .shadow-xl { box-shadow: 0 12px 28px rgba(0,0,0,.6); }
+    .shadow-\[0_0_8px_\#ffe169\] { box-shadow: 0 0 8px #ffe169; }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-black\/65 { background-color: rgba(0,0,0,.65); }
+    .bg-\[\#0d0f1d\] { background-color: #0d0f1d; }
+    .bg-\[\#141628\] { background-color: #141628; }
+    .bg-\[\#141628\]\/90 { background-color: rgba(20,22,40,.9); }
+    .bg-\[\#17192d\] { background-color: #17192d; }
+    .bg-\[\#171a30\] { background-color: #171a30; }
+    .bg-\[\#2ea85a\] { background-color: #2ea85a; }
+    .bg-\[\#2ea85a\]\/85 { background-color: rgba(46,168,90,.85); }
+    .bg-\[\#343959\] { background-color: #343959; }
+    .bg-\[\#ffe169\] { background-color: #ffe169; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .border-\[\#1b1f38\] { border-color: #1b1f38; }
+    .border-\[\#3b4270\] { border-color: #3b4270; }
+    .border-\[\#8dff9e\] { border-color: #8dff9e; }
+    .border-\[\#f4c542\] { border-color: #f4c542; }
+    .border-l-\[\#f4c542\] { border-left-color: #f4c542; }
+    .border-l-\[\#5ce1e6\] { border-left-color: #5ce1e6; }
+    .border-l-\[\#e03c4b\] { border-left-color: #e03c4b; }
+    .border-l-\[\#2ea85a\] { border-left-color: #2ea85a; }
+    .border-l-\[var\(--border\)\] { border-left-color: var(--border); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-white { color: #ffffff; }
+    .text-\[\#ffe169\] { color: #ffe169; }
+    .text-\[\#d6dcf5\] { color: #d6dcf5; }
+    .text-\[\#f4f7ff\] { color: #f4f7ff; }
+    @media (min-width: 640px) {
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+      .sm\:p-2\.5 { padding: 0.625rem; }
+      .sm\:gap-2 { gap: 0.5rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.4rem; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-3">
+    <!-- Top Header Chrome -->
+    <header class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <canvas id="logoIcon" width="28" height="28" class="pixel-canvas rounded border border-[var(--border)] bg-[#17192d] shrink-0"></canvas>
+        <div class="min-w-0">
+          <h1 class="retro-font font-bold text-sm sm:text-base tracking-wider uppercase truncate">
+            Operation: Cozy Toes
+          </h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">
+            Dept. of Molecular Biology · 8-Bit White Elephant Party
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <span id="phaseBadge" class="retro-font text-xs px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+          TITLE SCREEN
+        </span>
+        <button id="btnAudio" type="button" class="pixel-btn retro-font text-xs px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer" title="Toggle 8-bit chiptune music & SFX">
+          ♪ AUDIO: ON
+        </button>
+        <button id="btnSpeed" type="button" class="pixel-btn retro-font text-xs px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer" title="Toggle animation speed">
+          1x SPD
+        </button>
+        <button id="btnRules" type="button" class="pixel-btn retro-font text-xs px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+          ? Rules
+        </button>
+        <button id="btnReset" type="button" class="pixel-btn retro-font text-xs px-2.5 py-1.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+          ↺ New Party
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Rules Strip -->
+    <section id="rulesPanel" class="hidden rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-1.5">
+      <div class="flex items-center justify-between">
+        <span class="retro-font font-bold uppercase text-[var(--foreground)]">White Elephant Lab Protocol</span>
+        <button id="btnCloseRules" type="button" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer px-1">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[var(--muted-foreground)]">
+        <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]">
+          <strong class="text-[var(--foreground)] block mb-0.5">1. Thermal Bio-Scan</strong>
+          Scan 3 wrapped gifts before the party to detect warmth, fluorescence, or suspicious agar!
+        </div>
+        <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]">
+          <strong class="text-[var(--foreground)] block mb-0.5">2. Unwrap or Steal</strong>
+          On your turn, unwrap a mystery gift or steal an open gift. 3 steals = <strong>CRYO-LOCKED</strong> forever!
+        </div>
+        <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]">
+          <strong class="text-[var(--foreground)] block mb-0.5">3. Peer Review Defense</strong>
+          When a rival tries to steal your gift, nail the green timing zone to deflect them once!
+        </div>
+        <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]">
+          <strong class="text-[var(--foreground)] block mb-0.5">4. Lab Rumor &amp; #1 Swap</strong>
+          Spend 1 Rumor to bait rivals toward another gift. Scientist #1 gets the Final Swap!
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+      <!-- Left Column: 8-Bit Stage + Action Deck -->
+      <div class="lg:col-span-8 space-y-3 min-w-0">
+        <!-- 8-Bit Game Canvas Frame -->
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2 sm:p-2.5 shadow-sm">
+          <div class="relative w-full overflow-hidden rounded border-2 border-[#1b1f38] bg-[#141628]" style="aspect-ratio: 16 / 10;">
+            <canvas id="gameCanvas" width="320" height="200" class="pixel-canvas block w-full h-full cursor-pointer select-none"></canvas>
+            <div class="crt-scanlines absolute inset-0"></div>
+
+            <!-- Interactive Timing Bar Overlay (Peer Review Rebuttal) -->
+            <div id="rebuttalOverlay" class="hidden absolute inset-0 bg-black/65 flex items-center justify-center p-3">
+              <div class="w-full max-w-sm rounded-lg border-2 border-[#f4c542] bg-[#171a30] text-[#f4f7ff] p-3.5 shadow-xl space-y-2.5 text-center">
+                <div class="retro-font text-xs font-bold text-[#ffe169] tracking-wider uppercase">
+                  ⚠ Steal Incoming! Peer Review Defense!
+                </div>
+                <p id="rebuttalPrompt" class="text-xs text-[#d6dcf5]">
+                  Prof. Mitosis lunged for your Cozy Toes! Hit SPACE or click REBUT in the green zone!
+                </p>
+                <div class="relative h-7 rounded bg-[#0d0f1d] border-2 border-[#3b4270] overflow-hidden">
+                  <div id="rebuttalSweetSpot" class="absolute top-0 bottom-0 bg-[#2ea85a]/85 border-x-2 border-[#8dff9e]" style="left: 38%; width: 24%;"></div>
+                  <div id="rebuttalNeedle" class="absolute top-0 bottom-0 w-2 bg-[#ffe169] shadow-[0_0_8px_#ffe169]" style="left: 0%;"></div>
+                </div>
+                <div class="flex items-center justify-center gap-2 pt-0.5">
+                  <button id="btnRebutNow" type="button" class="pixel-btn retro-font text-xs font-bold px-5 py-2 rounded bg-[#2ea85a] text-white cursor-pointer">
+                    ⚡ REBUT! [SPACE]
+                  </button>
+                  <button id="btnAllowSteal" type="button" class="pixel-btn retro-font text-xs px-3 py-2 rounded bg-[#343959] text-[#d6dcf5] cursor-pointer">
+                    Let Steal
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gift Reveal Card Toast Overlay (brief non-blocking banner at top of canvas) -->
+            <div id="canvasBanner" class="hidden pointer-events-none absolute top-2 left-2 right-2 flex justify-center">
+              <div id="canvasBannerInner" class="retro-font text-xs px-3 py-1 rounded border border-[#f4c542] bg-[#141628]/90 text-[#ffe169] shadow-md text-center">
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Bar right under canvas -->
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="turnIndicator" class="retro-font font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+                READY
+              </span>
+              <span id="statusMessage" class="text-[var(--foreground)] truncate">
+                Welcome to the Biology Dept. Holiday White Elephant!
+              </span>
+            </div>
+            <div class="flex items-center gap-3 text-[var(--muted-foreground)] retro-font shrink-0">
+              <span id="hudShield" title="Peer Review Rebuttal charges">🛡 Rebuttal: 1</span>
+              <span id="hudRumor" title="Lab Rumor bait charges">💬 Rumor: 1</span>
+              <span id="hudGiftsLeft" title="Wrapped gifts remaining on table">🎁 Table: 8</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Context Action Deck -->
+        <section id="actionDeck" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2.5">
+          <!-- Populated dynamically per game phase -->
+        </section>
+      </div>
+
+      <!-- Right Column: Party Roster & Live Lab Feed -->
+      <aside class="lg:col-span-4 space-y-3 min-w-0">
+        <!-- Party Scientists Roster -->
+        <section class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-1.5">
+            <h2 class="retro-font text-xs font-bold uppercase tracking-wider">Party Scientists</h2>
+            <span id="cozyStatusBadge" class="retro-font text-xs text-[var(--muted-foreground)]">Cozy Toes: Hidden</span>
+          </div>
+          <div id="rosterList" class="space-y-1.5">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- Party Feed Log -->
+        <section class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-1.5">
+            <h2 class="retro-font text-xs font-bold uppercase tracking-wider">Breakroom Chatter</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Live Log</span>
+          </div>
+          <div id="eventLog" class="space-y-1.5 max-h-56 overflow-y-auto pr-1 text-xs">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+<script>
+(() => {
+'use strict';
+class RetroAudio {
+constructor() {
+this.ctx = null;
+this.enabled = true;
+this.bgmTimer = null;
+this.bgmStep = 0;
+this.bgmPlaying = false;
+}
+init() {
+if (!this.ctx) {
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+if (AudioCtx) this.ctx = new AudioCtx();
+}
+if (this.ctx && this.ctx.state === 'suspended') {
+this.ctx.resume().catch(() => {});
+}
+}
+toggle() {
+this.enabled = !this.enabled;
+if (!this.enabled) {
+this.stopBGM();
+} else {
+this.init();
+this.playBlip(660, 0.06);
+this.startBGM();
+}
+return this.enabled;
+}
+tone(freq, duration, type = 'square', vol = 0.07, delay = 0, slideTo = null) {
+if (!this.enabled) return;
+this.init();
+if (!this.ctx) return;
+const now = this.ctx.currentTime + delay;
+const osc = this.ctx.createOscillator();
+const gain = this.ctx.createGain();
+osc.type = type;
+osc.frequency.setValueAtTime(freq, now);
+if (slideTo) {
+osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+}
+gain.gain.setValueAtTime(0.0001, now);
+gain.gain.linearRampToValueAtTime(vol, now + 0.01);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+osc.connect(gain);
+gain.connect(this.ctx.destination);
+osc.start(now);
+osc.stop(now + duration + 0.02);
+}
+noise(duration, vol = 0.05, delay = 0) {
+if (!this.enabled) return;
+this.init();
+if (!this.ctx) return;
+const now = this.ctx.currentTime + delay;
+const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+const data = buffer.getChannelData(0);
+for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+const src = this.ctx.createBufferSource();
+src.buffer = buffer;
+const filter = this.ctx.createBiquadFilter();
+filter.type = 'highpass';
+filter.frequency.setValueAtTime(2200, now);
+const gain = this.ctx.createGain();
+gain.gain.setValueAtTime(vol, now);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+src.connect(filter);
+filter.connect(gain);
+gain.connect(this.ctx.destination);
+src.start(now);
+src.stop(now + duration + 0.02);
+}
+playBlip(freq = 520, dur = 0.06) { this.tone(freq, dur, 'square', 0.055); }
+playScan() {
+this.tone(440, 0.08, 'triangle', 0.07, 0, 880);
+this.tone(880, 0.1, 'square', 0.045, 0.08, 1175);
+}
+playUnwrap() {
+this.noise(0.11, 0.06, 0);
+this.tone(392, 0.07, 'square', 0.06, 0.07);
+this.tone(523.25, 0.07, 'square', 0.06, 0.14);
+this.tone(659.25, 0.13, 'square', 0.07, 0.21);
+}
+playCozyFanfare() {
+const notes = [523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5];
+const times = [0, 0.08, 0.16, 0.24, 0.36, 0.44];
+notes.forEach((n, i) => {
+this.tone(n, i === notes.length - 1 ? 0.34 : 0.09, 'square', 0.075, times[i]);
+this.tone(n / 2, i === notes.length - 1 ? 0.34 : 0.09, 'triangle', 0.06, times[i]);
+});
+}
+playGag() {
+this.tone(311.13, 0.16, 'sawtooth', 0.055, 0, 293.66);
+this.tone(277.18, 0.16, 'sawtooth', 0.055, 0.18, 261.63);
+this.tone(246.94, 0.32, 'sawtooth', 0.06, 0.36, 196.0);
+}
+playSteal() {
+this.tone(587.33, 0.07, 'square', 0.065, 0, 392);
+this.tone(440, 0.07, 'square', 0.065, 0.08, 783.99);
+this.noise(0.09, 0.05, 0.12);
+}
+playFreeze() {
+[1318.5, 1567.98, 2093].forEach((n, i) => {
+this.tone(n, 0.14, 'triangle', 0.07, i * 0.06);
+});
+}
+playDeflect() {
+this.tone(440, 0.07, 'square', 0.07, 0, 880);
+this.tone(880, 0.18, 'square', 0.07, 0.07, 1318.5);
+}
+playFail() {
+this.tone(240, 0.18, 'square', 0.065, 0, 140);
+}
+playVictory() {
+const seq = [523.25, 659.25, 783.99, 659.25, 1046.5, 987.77, 1046.5];
+seq.forEach((n, i) => {
+this.tone(n, i === seq.length - 1 ? 0.45 : 0.11, 'square', 0.07, i * 0.11);
+this.tone(n * 0.5, i === seq.length - 1 ? 0.45 : 0.11, 'triangle', 0.06, i * 0.11);
+});
+}
+startBGM() {
+if (!this.enabled || this.bgmPlaying) return;
+this.init();
+this.bgmPlaying = true;
+const melody = [
+659, 0, 659, 784, 659, 0, 523, 587,
+659, 0, 784, 880, 784, 0, 659, 0,
+587, 0, 587, 659, 587, 0, 494, 523,
+587, 659, 523, 0, 392, 0, 0, 0,
+523, 659, 784, 1046, 880, 0, 784, 659,
+698, 0, 659, 587, 523, 0, 587, 0,
+659, 784, 880, 784, 659, 587, 523, 587,
+523, 0, 392, 523, 523, 0, 0, 0,
+];
+const bass = [
+131, 0, 196, 0, 131, 0, 196, 0,
+131, 0, 196, 0, 165, 0, 196, 0,
+147, 0, 196, 0, 196, 0, 147, 0,
+131, 0, 196, 0, 131, 0, 196, 0,
+175, 0, 220, 0, 175, 0, 131, 0,
+147, 0, 196, 0, 131, 0, 196, 0,
+175, 0, 196, 0, 165, 0, 147, 0,
+131, 0, 196, 0, 131, 0, 0, 0,
+];
+this.bgmTimer = setInterval(() => {
+if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
+const idx = this.bgmStep % melody.length;
+const m = melody[idx];
+const b = bass[idx];
+if (m) this.tone(m, 0.12, 'square', 0.022);
+if (b) this.tone(b, 0.16, 'triangle', 0.032);
+if (idx % 4 === 2) this.noise(0.03, 0.012); // sleigh-bell shaker tick
+this.bgmStep++;
+}, 175);
+}
+stopBGM() {
+this.bgmPlaying = false;
+if (this.bgmTimer) {
+clearInterval(this.bgmTimer);
+this.bgmTimer = null;
+}
+}
+}
+const audio = new RetroAudio();
+const FONT_5X7 = {
+'A': ['01110','10001','10001','11111','10001','10001','10001'],
+'B': ['11110','10001','10001','11110','10001','10001','11110'],
+'C': ['01110','10001','10000','10000','10000','10001','01110'],
+'D': ['11100','10010','10001','10001','10001','10010','11100'],
+'E': ['11111','10000','10000','11110','10000','10000','11111'],
+'F': ['11111','10000','10000','11110','10000','10000','10000'],
+'G': ['01110','10001','10000','10111','10001','10001','01111'],
+'H': ['10001','10001','10001','11111','10001','10001','10001'],
+'I': ['01110','00100','00100','00100','00100','00100','01110'],
+'J': ['00111','00010','00010','00010','10010','10010','01100'],
+'K': ['10001','10010','10100','11000','10100','10010','10001'],
+'L': ['10000','10000','10000','10000','10000','10000','11111'],
+'M': ['10001','11011','10101','10101','10001','10001','10001'],
+'N': ['10001','11001','10101','10011','10001','10001','10001'],
+'O': ['01110','10001','10001','10001','10001','10001','01110'],
+'P': ['11110','10001','10001','11110','10000','10000','10000'],
+'Q': ['01110','10001','10001','10001','10101','10010','01101'],
+'R': ['11110','10001','10001','11110','10100','10010','10001'],
+'S': ['01111','10000','10000','01110','00001','00001','11110'],
+'T': ['11111','00100','00100','00100','00100','00100','00100'],
+'U': ['10001','10001','10001','10001','10001','10001','01110'],
+'V': ['10001','10001','10001','10001','10001','01010','00100'],
+'W': ['10001','10001','10001','10101','10101','11011','10001'],
+'X': ['10001','10001','01010','00100','01010','10001','10001'],
+'Y': ['10001','10001','01010','00100','00100','00100','00100'],
+'Z': ['11111','00001','00010','00100','01000','10000','11111'],
+'0': ['01110','10011','10101','10101','11001','10001','01110'],
+'1': ['00100','01100','00100','00100','00100','00100','01110'],
+'2': ['01110','10001','00001','00110','01000','10000','11111'],
+'3': ['11110','00001','00001','01110','00001','00001','11110'],
+'4': ['00010','00110','01010','10010','11111','00010','00010'],
+'5': ['11111','10000','11110','00001','00001','10001','01110'],
+'6': ['01110','10000','11110','10001','10001','10001','01110'],
+'7': ['11111','00001','00010','00100','01000','01000','01000'],
+'8': ['01110','10001','10001','01110','10001','10001','01110'],
+'9': ['01110','10001','10001','01111','00001','00001','01110'],
+'!': ['00100','00100','00100','00100','00100','00000','00100'],
+'?': ['01110','10001','00001','00110','00100','00000','00100'],
+':': ['00000','00100','00100','00000','00100','00100','00000'],
+'.': ['00000','00000','00000','00000','00000','00100','00100'],
+'-': ['00000','00000','00000','11111','00000','00000','00000'],
+'+': ['00000','00100','00100','11111','00100','00100','00000'],
+'#': ['01010','11111','01010','01010','11111','01010','00000'],
+'/': ['00001','00010','00010','00100','01000','01000','10000'],
+'%': ['11001','11010','00100','00100','01011','10011','00000'],
+'°': ['01100','10010','01100','00000','00000','00000','00000'],
+"'": ['00100','00100','00000','00000','00000','00000','00000'],
+',': ['00000','00000','00000','00000','00100','00100','01000'],
+'=': ['00000','00000','11111','00000','11111','00000','00000'],
+'>': ['10000','01000','00100','00010','00100','01000','10000'],
+'<': ['00001','00010','00100','01000','00100','00010','00001'],
+'(': ['00010','00100','01000','01000','01000','00100','00010'],
+')': ['01000','00100','00010','00010','00010','00100','01000'],
+'&': ['01100','10010','10100','01000','10101','10010','01101'],
+' ': ['00000','00000','00000','00000','00000','00000','00000'],
+};
+function drawPixelText(ctx, text, x, y, color = '#ffffff', scale = 1, align = 'left', shadow = '#14121d') {
+const str = String(text).replace(/[’‘]/g, "'").replace(/[—–]/g, '-').toUpperCase();
+const charW = 6 * scale;
+const totalW = str.length * charW - scale;
+let startX = Math.floor(x);
+if (align === 'center') startX = Math.floor(x - totalW / 2);
+else if (align === 'right') startX = Math.floor(x - totalW);
+const startY = Math.floor(y);
+for (let i = 0; i < str.length; i++) {
+const glyph = FONT_5X7[str[i]] || FONT_5X7[' '];
+const gx = startX + i * charW;
+for (let r = 0; r < 7; r++) {
+for (let c = 0; c < 5; c++) {
+if (glyph[r][c] === '1') {
+if (shadow) {
+ctx.fillStyle = shadow;
+ctx.fillRect(gx + c * scale + scale, startY + r * scale + scale, scale, scale);
+}
+ctx.fillStyle = color;
+ctx.fillRect(gx + c * scale, startY + r * scale, scale, scale);
+}
+}
+}
+}
+}
+const PAL = {
+'.': null,
+'k': '#14121d', // deep outline
+'w': '#f4f7ff', // snow / lab coat white
+'g': '#c6d1e8', // coat shadow / silver
+'s': '#f2c19c', // light skin
+'d': '#c98e6b', // medium skin
+'b': '#7a4a33', // warm brown skin / wood
+'r': '#e03c4b', // festive red
+'R': '#9e1f30', // dark red
+'y': '#ffe169', // warm gold
+'o': '#ff9f38', // amber / orange
+'e': '#2ea85a', // holly green
+'E': '#1a6b3a', // deep pine
+'n': '#54ff75', // GFP bioluminescent neon green
+'c': '#5ce1e6', // cryo cyan
+'u': '#3a75d4', // cobalt lab blue
+'U': '#23448c', // deep blue
+'p': '#9b59d0', // violet beanie / jelly
+'P': '#5f2d8c', // deep purple
+'m': '#ff77a8', // cozy pink
+'t': '#8c6244', // light wood / cookie
+'a': '#5b637d', // lab slate gray
+};
+const GIFT_SPRITES = {
+cozy_toes: [
+'....kkkkkk....',
+'...kwwwwwwk...',
+'...krrrrrrk...',
+'...kyyyyyyk...',
+'...krrrrrrk...',
+'...keeeeeeek..',
+'...krrrrrrk...',
+'..krrrrrrrrk..',
+'.krrryyyrrrrk.',
+'.krrrrrryrrrk.',
+'.krrrrrrrrrrk.',
+'..krrrrrrrrk..',
+'...kkkkkkkk...',
+'..............',
+],
+tardigrade: [
+'..............',
+'....kkkkkk....',
+'..kkcccccckk..',
+'.kccckcckccck.',
+'kccyccccccycck',
+'kcccccccccccck',
+'.kcckcccckcck.',
+'.kcccccccckck.',
+'.kckkcccckkck.',
+'..kckkcckkck..',
+'...kk.kk.kk...',
+'..............',
+'..............',
+'..............',
+],
+pipette_candy: [
+'......kk......',
+'.....kyyk.....',
+'.....kwwk.....',
+'....kkuuuk....',
+'....kucruk....',
+'....kumyuk....',
+'....kuenuk....',
+'.....kwwk.....',
+'.....kwwk.....',
+'......kk......',
+'......kc......',
+'......k.......',
+'..............',
+'..............',
+],
+gfp_mug: [
+'....n....n....',
+'.....n..n.....',
+'..............',
+'..kkkkkkkk....',
+'.knnnnnnnnk...',
+'.knwnnnnwnkkk.',
+'.knnnnnnnnk.k.',
+'.knnnnnnnnk.k.',
+'.knneeeennkkk.',
+'.knnnnnnnnk...',
+'..kkkkkkkk....',
+'..............',
+'..............',
+'..............',
+],
+dna_sweater: [
+'....kkkkkk....',
+'..kkrrrrrrkk..',
+'.krrryeeeyrrk.',
+'krrrkryeykrrrk',
+'krrk.kycyk.krk',
+'kkk..kryrk..kk',
+'.....kyeyk....',
+'.....kcyrk....',
+'.....kryyk....',
+'.....keeee....',
+'.....kkkkk....',
+'..............',
+'..............',
+'..............',
+],
+bunsen_smores: [
+'......cc......',
+'.....cyyc.....',
+'....kwwwwk....',
+'....kwwwwk....',
+'.....kkkk.....',
+'......kk......',
+'.....kaak.....',
+'.....kaak.....',
+'.....kaak.....',
+'...kkaaaakk...',
+'..kaaaaaaaak..',
+'..kkkkkkkkkk..',
+'..............',
+'..............',
+],
+stirrer_coaster: [
+'.....w..w.....',
+'......ww......',
+'...kkkkkkkk...',
+'..kwwwwwwwwk..',
+'..kwbbbbbbwk..',
+'..kwwwwwwwwk..',
+'.kkkkkkkkkkkk.',
+'kggggggggggggk',
+'kgaaorrrroaaak',
+'kgaaakkkkaaagk',
+'.kkkkkkkkkkkk.',
+'..............',
+'..............',
+'..............',
+],
+crispr_cookies: [
+'.....kkkk.....',
+'....kttttk....',
+'....ktktkk....',
+'..kkttttttkk..',
+'.ktttrtttrttk.',
+'..kkttggttkk..',
+'....kttttk....',
+'...kttkkttk...',
+'...kttkkttk...',
+'...kkk..kkk...',
+'.cc........cc.',
+'..c........c..',
+'..............',
+'..............',
+],
+fly_globe: [
+'....kkkkkk....',
+'..kkccwccckk..',
+'.kccwccccwcck.',
+'.kcccckkcccck.',
+'.kccwrkkwrcck.',
+'.kcccckkcccck.',
+'.kccwccccwcck.',
+'..kwwwwwwwwk..',
+'..kRRRRRRRRk..',
+'.kRRRRyyRRRRk.',
+'.kkkkkkkkkkkk.',
+'..............',
+'..............',
+'..............',
+],
+agar_beans: [
+'....n....p....',
+'.....n..p.....',
+'..kkkkkkkkkk..',
+'.kccwwwwwwcck.',
+'kcwwppwwnnwwck',
+'kcwppwwnnppwck',
+'kcwwyywwppwwck',
+'kcwwnnwwyywwck',
+'.kccwwwwwwcck.',
+'..kkkkkkkkkk..',
+'..............',
+'..............',
+'..............',
+'..............',
+],
+};
+const WRAP_STYLES = [
+{ box: '#d93848', shade: '#9e1f30', ribbon: '#ffe169', name: 'Festive Red' },
+{ box: '#2ea85a', shade: '#1a6b3a', ribbon: '#e03c4b', name: 'Holly Pine' },
+{ box: '#3a75d4', shade: '#23448c', ribbon: '#5ce1e6', name: 'Cryo Foil' },
+{ box: '#9b59d0', shade: '#5f2d8c', ribbon: '#ffe169', name: 'Ultraviolet' },
+{ box: '#e8c443', shade: '#c48921', ribbon: '#1a6b3a', name: 'Biohazard Gold' },
+{ box: '#dce6f5', shade: '#a2b4cf', ribbon: '#e03c4b', name: 'Parafilm Wrap' },
+{ box: '#d95763', shade: '#8f2936', ribbon: '#f4f7ff', name: 'Candy Stripe' },
+{ box: '#34998b', shade: '#1e665c', ribbon: '#ff9f38', name: 'Petri Teal' },
+];
+function drawSpriteGrid(ctx, grid, x, y, scale = 1, flipX = false) {
+const px = Math.floor(x);
+const py = Math.floor(y);
+for (let r = 0; r < grid.length; r++) {
+const row = grid[r];
+for (let c = 0; c < row.length; c++) {
+const ch = row[c];
+const col = PAL[ch];
+if (!col) continue;
+const drawC = flipX ? (row.length - 1 - c) : c;
+ctx.fillStyle = col;
+ctx.fillRect(px + drawC * scale, py + r * scale, scale, scale);
+}
+}
+}
+function drawWrappedBox(ctx, x, y, styleIdx, wiggleY = 0, highlight = false) {
+const s = WRAP_STYLES[styleIdx % WRAP_STYLES.length];
+const px = Math.floor(x);
+const py = Math.floor(y + wiggleY);
+ctx.fillStyle = 'rgba(0,0,0,0.35)';
+ctx.fillRect(px + 1, py + 12, 12, 3);
+if (highlight) {
+ctx.fillStyle = '#ffe169';
+ctx.fillRect(px - 1, py + 1, 16, 13);
+}
+ctx.fillStyle = '#14121d';
+ctx.fillRect(px, py + 2, 14, 11);
+ctx.fillStyle = s.box;
+ctx.fillRect(px + 1, py + 3, 12, 9);
+ctx.fillStyle = s.shade;
+ctx.fillRect(px + 1, py + 10, 12, 2);
+ctx.fillRect(px + 11, py + 3, 2, 9);
+ctx.fillStyle = s.ribbon;
+ctx.fillRect(px + 6, py + 3, 2, 9);
+ctx.fillRect(px + 1, py + 6, 12, 2);
+ctx.fillStyle = '#14121d';
+ctx.fillRect(px + 3, py, 8, 3);
+ctx.fillStyle = s.ribbon;
+ctx.fillRect(px + 4, py + 1, 2, 2);
+ctx.fillRect(px + 8, py + 1, 2, 2);
+ctx.fillRect(px + 6, py + 1, 2, 2);
+}
+function drawScientistSprite(ctx, sci, x, y, tick, walking = false, celebrating = false, shocked = false) {
+const px = Math.floor(x - 7);
+const bob = walking ? (Math.floor(tick / 6) % 2 === 0 ? -1 : 0)
+: celebrating ? -Math.abs(Math.round(Math.sin(tick * 0.25) * 3))
+: (Math.floor((tick + sci.id * 9) / 22) % 2 === 0 ? 0 : -1);
+const py = Math.floor(y - 16 + bob);
+ctx.fillStyle = 'rgba(0,0,0,0.38)';
+ctx.fillRect(Math.floor(x - 6), Math.floor(y + 1), 12, 3);
+const step = walking ? (Math.floor(tick / 6) % 2 === 0 ? 1 : -1) : 0;
+ctx.fillStyle = '#14121d';
+ctx.fillRect(px + 3, py + 15 + (step > 0 ? 1 : 0), 3, 3);
+ctx.fillRect(px + 8, py + 15 + (step < 0 ? 1 : 0), 3, 3);
+ctx.fillStyle = sci.pants || '#2c3554';
+ctx.fillRect(px + 4, py + 15, 2, 2);
+ctx.fillRect(px + 8, py + 15, 2, 2);
+ctx.fillStyle = '#14121d';
+ctx.fillRect(px + 2, py + 8, 10, 8);
+ctx.fillStyle = '#eef2f9';
+ctx.fillRect(px + 3, py + 9, 8, 6);
+ctx.fillStyle = '#c6d1e8';
+ctx.fillRect(px + 9, py + 9, 2, 6);
+ctx.fillStyle = sci.shirt;
+ctx.fillRect(px + 5, py + 9, 4, 4);
+ctx.fillStyle = sci.accent;
+ctx.fillRect(px + 4, py + 8, 6, 2);
+if (sci.scarfTail) {
+ctx.fillRect(px + 8, py + 10, 2, 3);
+}
+ctx.fillStyle = '#14121d';
+if (celebrating) {
+ctx.fillRect(px, py + 5, 3, 5);
+ctx.fillRect(px + 11, py + 5, 3, 5);
+ctx.fillStyle = '#eef2f9';
+ctx.fillRect(px + 1, py + 6, 1, 3);
+ctx.fillRect(px + 12, py + 6, 1, 3);
+} else {
+ctx.fillRect(px + 1, py + 9, 2, 5);
+ctx.fillRect(px + 11, py + 9, 2, 5);
+ctx.fillStyle = sci.skin;
+ctx.fillRect(px + 1, py + 13, 1, 1);
+ctx.fillRect(px + 12, py + 13, 1, 1);
+}
+ctx.fillStyle = '#14121d';
+ctx.fillRect(px + 3, py + 1, 8, 8);
+ctx.fillStyle = sci.skin;
+ctx.fillRect(px + 4, py + 2, 6, 6);
+ctx.fillStyle = sci.hair;
+ctx.fillRect(px + 3, py + 1, 8, 2);
+ctx.fillRect(px + 3, py + 2, 1, 3);
+ctx.fillRect(px + 10, py + 2, 1, 3);
+if (sci.hat === 'santa') {
+ctx.fillStyle = '#d93848';
+ctx.fillRect(px + 4, py - 2, 6, 3);
+ctx.fillRect(px + 9, py - 1, 2, 2);
+ctx.fillStyle = '#f4f7ff';
+ctx.fillRect(px + 3, py, 8, 2);
+ctx.fillRect(px + 11, py, 2, 2); // pompom
+} else if (sci.hat === 'beanie') {
+ctx.fillStyle = '#9b59d0';
+ctx.fillRect(px + 3, py - 1, 8, 3);
+ctx.fillStyle = '#ffe169';
+ctx.fillRect(px + 6, py - 3, 2, 2);
+} else if (sci.hat === 'antlers') {
+ctx.fillStyle = '#8c6244';
+ctx.fillRect(px + 2, py - 3, 1, 4);
+ctx.fillRect(px + 1, py - 2, 2, 1);
+ctx.fillRect(px + 11, py - 3, 1, 4);
+ctx.fillRect(px + 11, py - 2, 2, 1);
+} else if (sci.hat === 'spiky') {
+ctx.fillStyle = '#eef2f9';
+ctx.fillRect(px + 2, py, 2, 3);
+ctx.fillRect(px + 10, py, 2, 3);
+ctx.fillRect(px + 5, py - 1, 4, 2);
+} else if (sci.hat === 'visor') {
+ctx.fillStyle = '#54ff75';
+ctx.fillRect(px + 4, py - 1, 3, 2);
+ctx.fillRect(px + 8, py, 2, 1);
+}
+const blinking = !shocked && ((tick + sci.id * 37) % 130 > 125);
+if (!blinking) {
+ctx.fillStyle = '#14121d';
+ctx.fillRect(px + 5, py + 4, 1, shocked ? 2 : 1);
+ctx.fillRect(px + 8, py + 4, 1, shocked ? 2 : 1);
+}
+if (sci.glasses) {
+ctx.fillStyle = sci.glasses;
+ctx.fillRect(px + 4, py + 3, 3, 1);
+ctx.fillRect(px + 7, py + 3, 3, 1);
+}
+if (sci.beard) {
+ctx.fillStyle = '#dce6f5';
+ctx.fillRect(px + 4, py + 6, 6, 2);
+ctx.fillRect(px + 5, py + 8, 4, 1);
+}
+if (shocked) {
+ctx.fillStyle = '#d93848';
+ctx.fillRect(px + 6, py + 6, 2, 2);
+}
+}
+function drawLockIcon(ctx, x, y) {
+const px = Math.floor(x);
+const py = Math.floor(y);
+ctx.fillStyle = '#14121d';
+ctx.fillRect(px, py + 2, 7, 6);
+ctx.fillRect(px + 1, py, 5, 3);
+ctx.fillStyle = '#5ce1e6';
+ctx.fillRect(px + 2, py + 1, 3, 2);
+ctx.fillStyle = '#14121d';
+ctx.fillRect(px + 3, py + 1, 1, 2);
+ctx.fillStyle = '#5ce1e6';
+ctx.fillRect(px + 1, py + 3, 5, 4);
+ctx.fillStyle = '#f4f7ff';
+ctx.fillRect(px + 3, py + 4, 1, 2);
+}
+function renderHeaderLogo() {
+const c = document.getElementById('logoIcon');
+if (!c) return;
+const g = c.getContext('2d');
+g.imageSmoothingEnabled = false;
+g.fillStyle = '#17192d';
+g.fillRect(0, 0, 28, 28);
+drawSpriteGrid(g, GIFT_SPRITES.cozy_toes, 0, 0, 2);
+}
+const ALL_GIFTS_CATALOG = [
+{
+id: 'cozy_toes',
+name: 'Thermophile Cozy Toes',
+shortName: 'COZY TOES',
+cozy: 100,
+tier: 'legendary',
+scanTag: '37°C! SOFT',
+scanNote: 'Thermal scanner reads 37.0°C homeostatic bliss & ultra-soft extremophile fibers!',
+desc: 'Woven from Pyrolobus fleece & tardigrade silk. The ultimate White Elephant treasure!',
+unwrapQuip: '37°C HOMEOSTASIS!! THE COZY TOES ARE REAL!!',
+stealQuip: 'Peer review says those Cozy Toes belong on MY feet!',
+},
+{
+id: 'stirrer_coaster',
+name: 'Heated Mag-Stir Coaster',
+shortName: 'MAG COASTER',
+cozy: 82,
+tier: 'high',
+scanTag: '65°C WARM',
+scanNote: 'Thermal spike detected (65°C) + faint electromagnetic hum!',
+desc: 'Keeps holiday cocoa warm at 65°C and vortex-mixed at 400 RPM.',
+unwrapQuip: 'A heated magnetic stirrer coaster?! Cocoa science peaks!',
+stealQuip: 'My mug needs vortex homeostasis. Yoink!',
+},
+{
+id: 'tardigrade',
+name: 'Giant Plush Tardigrade',
+shortName: 'PLUSH BEAR',
+cozy: 78,
+tier: 'high',
+scanTag: 'SOFT · 8-LEG',
+scanNote: 'Dense plush polymer. Eight tiny appendages visible on X-ray!',
+desc: 'Survives vacuum of space, boiling vents, and chilly lab breakrooms.',
+unwrapQuip: 'AWW!! An extremophile water bear! So huggable!',
+stealQuip: 'I require cryptobiotic snuggles immediately!',
+},
+{
+id: 'dna_sweater',
+name: 'LED DNA Ugly Sweater',
+shortName: 'DNA SWEATER',
+cozy: 72,
+tier: 'high',
+scanTag: 'SOFT · LED',
+scanNote: 'Woven wool signature with tiny blinking A-T/G-C diodes.',
+desc: 'Base-paired holiday knitwear that flashes in 5′-to-3′ festive patterns.',
+unwrapQuip: 'Blinking double-helix knitwear! Peak festive fashion!',
+stealQuip: 'That sweater matches my PCR thermocycler!',
+},
+{
+id: 'pipette_candy',
+name: 'Pipette Candy Dispenser',
+shortName: 'CANDY PIPET',
+cozy: 66,
+tier: 'mid',
+scanTag: 'CLICK · 8-CH',
+scanNote: 'Rattles with calibrated precision. High sucrose reading.',
+desc: 'Dispenses 8 chocolate candies simultaneously with ±0.1µL accuracy.',
+unwrapQuip: 'A multichannel candy pipette!! Calibrated for holiday cheer!',
+stealQuip: 'For reproducible snacking, I must confiscate that pipette!',
+},
+{
+id: 'gfp_mug',
+name: 'Glowing GFP Cocoa Mug',
+shortName: 'GFP MUG',
+cozy: 62,
+tier: 'mid',
+scanTag: '509NM GLOW',
+scanNote: 'Emits vibrant 509nm green bioluminescence through the wrapping!',
+desc: 'Glows neon green under UV. Pre-labeled "500mL Autoclave Cocoa."',
+unwrapQuip: 'It fluoresces green!! Best lab mug ever!',
+stealQuip: 'My bench needs more bioluminescent caffeine!',
+},
+{
+id: 'bunsen_smores',
+name: 'Bunsen S’mores Kit',
+shortName: 'SMORES KIT',
+cozy: 56,
+tier: 'mid',
+scanTag: 'METAL · SWEET',
+scanNote: 'Metallic brass base + suspiciously fluffy sugar cylinders.',
+desc: 'Blue-flame marshmallow roaster. OSHA approved? Don’t ask Dean Ribosome.',
+unwrapQuip: 'Bunsen burner s’mores! Let’s ignite the holiday spirit!',
+stealQuip: 'I’ll take that flame-sterilized marshmallow kit!',
+},
+{
+id: 'crispr_cookies',
+name: 'CRISPR Cookie Cutters',
+shortName: 'CRISPR KIT',
+cozy: 50,
+tier: 'mid',
+scanTag: 'METAL · CAS9',
+scanNote: 'Sharp stainless steel silhouettes + faint gingerbread aroma.',
+desc: 'Precisely edits gingerbread limbs with molecular-grade icing.',
+unwrapQuip: 'Gene-editing cookie cutters! Sweet precision!',
+stealQuip: 'My holiday baking needs Cas9 cleavage!',
+},
+{
+id: 'fly_globe',
+name: 'Drosophila Snow Globe',
+shortName: 'FLY GLOBE',
+cozy: 34,
+tier: 'quirky',
+scanTag: 'GLASS · SUS',
+scanNote: 'Liquid-filled glass sphere. Tiny red-eyed specimen inside.',
+desc: 'Shake gently to watch mutant fruit flies swirl in glittery snow.',
+unwrapQuip: 'Uh... a fruit fly snow globe?! Weirdly charming!',
+stealQuip: 'Wait, is that a white-eyed mutant?! I kinda want it!',
+},
+{
+id: 'agar_beans',
+name: 'Expired Agar Jelly Beans',
+shortName: 'AGAR BEANS',
+cozy: -10,
+tier: 'gag',
+scanTag: 'BIO-HAZ?!',
+scanNote: 'WARNING: Strange microbial aroma. Possibly LB Broth flavored.',
+desc: 'Mystery Petri-dish flavors: Peppermint, Yeast Extract, and "Probably Penicillin." (+1 Bonus Rebuttal if unwrapped!)',
+unwrapQuip: 'WAIT... LB BROTH JELLY BEANS?! WHO BROUGHT THIS?!',
+stealQuip: 'Wait, why did I steal expired agar beans?!',
+},
+];
+const PLAYER_PRESETS = [
+{ name: 'Dr. Pipette', short: 'YOU', skin: '#f2c19c', hair: '#4a2e20', shirt: '#d93848', accent: '#5ce1e6', scarfTail: true, hat: 'santa', glasses: '#3a75d4' },
+{ name: 'Prof. Helix', short: 'YOU', skin: '#c98e6b', hair: '#1d1b29', shirt: '#2ea85a', accent: '#ffe169', scarfTail: true, hat: 'santa', glasses: '#ffe169' },
+{ name: 'Tech Mitosis', short: 'YOU', skin: '#7a4a33', hair: '#14121d', shirt: '#3a75d4', accent: '#ff77a8', scarfTail: true, hat: 'santa', glasses: null },
+];
+const AI_SCIENTISTS = [
+{
+id: 1, name: 'Prof. Mitosis', short: 'MITOSIS',
+skin: '#f2c19c', hair: '#eef2f9', shirt: '#d93848', accent: '#2ea85a', hat: 'spiky', glasses: '#a2b4cf',
+favorites: ['cozy_toes', 'pipette_candy', 'stirrer_coaster'],
+personality: 'Strategic splitter who loves gadgets & warm socks.',
+},
+{
+id: 2, name: 'Dr. Tardigrade', short: 'TARDI',
+skin: '#c98e6b', hair: '#3b241b', shirt: '#9b59d0', accent: '#ff9f38', scarfTail: true, hat: 'beanie', glasses: '#ff9f38',
+favorites: ['cozy_toes', 'tardigrade', 'dna_sweater'],
+personality: 'Cozy-obsessed extremophile fan.',
+},
+{
+id: 3, name: 'Tech CRISPR', short: 'CRISPR',
+skin: '#f2c19c', hair: '#1e2236', shirt: '#1a6b3a', accent: '#54ff75', hat: 'visor', glasses: '#54ff75',
+favorites: ['cozy_toes', 'gfp_mug', 'crispr_cookies'],
+personality: 'Caffeinated bio-hacker who steals fast.',
+},
+{
+id: 4, name: 'Dean Ribosome', short: 'DEAN',
+skin: '#7a4a33', hair: '#dce6f5', shirt: '#23448c', accent: '#ffe169', hat: 'santa', beard: true, glasses: '#ffe169',
+favorites: ['cozy_toes', 'stirrer_coaster', 'gfp_mug'],
+personality: 'Distinguished chair hunting prestigious warmth.',
+},
+{
+id: 5, name: 'Postdoc Agar', short: 'AGAR',
+skin: '#f2c19c', hair: '#6b3e2e', shirt: '#8c2434', accent: '#f4f7ff', scarfTail: true, hat: 'antlers', glasses: null,
+favorites: ['cozy_toes', 'bunsen_smores', 'tardigrade'],
+personality: 'Sleep-deprived postdoc desperate for Cozy Toes.',
+},
+];
+const SCIENTIST_HOME = [
+{ x: 42, y: 112, giftDx: 18, giftDy: -4 },   // 0: Top-Left (Player)
+{ x: 34, y: 152, giftDx: 20, giftDy: -2 },   // 1: Mid-Left
+{ x: 86, y: 182, giftDx: 20, giftDy: -4 },   // 2: Bot-Left
+{ x: 234, y: 182, giftDx: -34, giftDy: -4 }, // 3: Bot-Right
+{ x: 286, y: 152, giftDx: -34, giftDy: -2 }, // 4: Mid-Right
+{ x: 278, y: 112, giftDx: -32, giftDy: -4 }, // 5: Top-Right
+];
+const TABLE_SLOTS = [
+{ x: 115, y: 114 }, { x: 139, y: 114 }, { x: 165, y: 114 }, { x: 189, y: 114 },
+{ x: 115, y: 133 }, { x: 139, y: 133 }, { x: 165, y: 133 }, { x: 189, y: 133 },
+];
+const REBUTTAL_QUIPS = [
+'OBJECTION! That sample lacks IRB approval!',
+'REJECTED BY REVIEWER #2! Hands off!',
+'HOLD IT! Your steal has p-value > 0.05!',
+'DENIED! Biosafety Level 4 clearance required!',
+'NOT SO FAST! My toes need homeostasis!',
+];
+const STOLEN_FROM_QUIPS = [
+'Hey!! My grant didn’t cover emotional damage!',
+'Not cool! That wasn’t in the lab protocol!',
+'My cozy homeostasis—ruined!!',
+'I’ll remember this at the next seminar!',
+'Et tu, labmate?!',
+];
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+const state = {
+phase: 'TITLE', // TITLE, DRAW, RECON, TURN_ACTIVE, ANIMATING, REBUTTAL, FINAL_SWAP, RESULTS
+selectedPreset: 0,
+speedMult: 1,
+tick: 0,
+scientists: [],
+gifts: [], // 8 gifts on table or held
+turnOrder: [], // scientist IDs in order of #1..#6
+currentTurnSlot: 0, // 0..5
+activeScientistId: 0,
+lastStolenGiftId: null,
+blockedPlayerIdsThisTurn: new Set(),
+scansLeft: 3,
+rebuttalsLeft: 1,
+rumorsLeft: 1,
+rumorMode: false,
+hypedGiftId: null,
+stats: { stealsMade: 0, stealsBlocked: 0, giftsScanned: 0, cozySteals: 0 },
+tubes: [],
+playerDrawRank: null,
+particles: [],
+floatingTexts: [],
+speechBubble: null, // { sciId, text, timer }
+scannerBeam: null,  // { targetX, targetY, timer }
+hoverTableIdx: -1,
+hoverSciId: -1,
+activeAnim: null,
+bannerTimer: 0,
+rebuttal: null,
+logs: [],
+snowflakes: Array.from({ length: 24 }, () => ({
+x: 22 + Math.random() * 62,
+y: 16 + Math.random() * 44,
+sp: 0.14 + Math.random() * 0.22,
+})),
+titleConfetti: Array.from({ length: 30 }, () => ({
+x: Math.random() * 320,
+y: Math.random() * 200,
+sp: 0.25 + Math.random() * 0.45,
+col: ['#ffe169', '#e03c4b', '#54ff75', '#5ce1e6', '#f4f7ff'][Math.floor(Math.random() * 5)],
+})),
+pendingTimers: [],
+};
+function clearPendingTimers() {
+state.pendingTimers.forEach(id => clearTimeout(id));
+state.pendingTimers = [];
+}
+function schedule(fn, ms) {
+const id = setTimeout(() => {
+state.pendingTimers = state.pendingTimers.filter(t => t !== id);
+fn();
+}, Math.max(80, Math.round(ms / state.speedMult)));
+state.pendingTimers.push(id);
+return id;
+}
+function shuffle(arr) {
+const a = arr.slice();
+for (let i = a.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[a[i], a[j]] = [a[j], a[i]];
+}
+return a;
+}
+function initParty() {
+clearPendingTimers();
+const preset = PLAYER_PRESETS[state.selectedPreset];
+state.scientists = [
+{
+id: 0, isPlayer: true, ...preset,
+x: SCIENTIST_HOME[0].x, y: SCIENTIST_HOME[0].y,
+homeX: SCIENTIST_HOME[0].x, homeY: SCIENTIST_HOME[0].y,
+giftDx: SCIENTIST_HOME[0].giftDx, giftDy: SCIENTIST_HOME[0].giftDy,
+giftId: null, drawNum: null, stealsCount: 0, walking: false, celebrating: false, shocked: false,
+},
+...AI_SCIENTISTS.map((ai, i) => ({
+...ai, isPlayer: false,
+x: SCIENTIST_HOME[i + 1].x, y: SCIENTIST_HOME[i + 1].y,
+homeX: SCIENTIST_HOME[i + 1].x, homeY: SCIENTIST_HOME[i + 1].y,
+giftDx: SCIENTIST_HOME[i + 1].giftDx, giftDy: SCIENTIST_HOME[i + 1].giftDy,
+giftId: null, drawNum: null, stealsCount: 0, walking: false, celebrating: false, shocked: false,
+})),
+];
+const mandatory = ALL_GIFTS_CATALOG.filter(g => g.id === 'cozy_toes' || g.id === 'agar_beans');
+const others = shuffle(ALL_GIFTS_CATALOG.filter(g => g.id !== 'cozy_toes' && g.id !== 'agar_beans')).slice(0, 6);
+const chosen = shuffle([...mandatory, ...others]);
+const wrapOrder = shuffle([0, 1, 2, 3, 4, 5, 6, 7]);
+state.gifts = chosen.map((g, idx) => ({
+...g,
+slotIdx: idx,
+wrapStyle: wrapOrder[idx],
+opened: false,
+ownerId: null,
+steals: 0,
+locked: false,
+scanned: false,
+wiggleOffset: Math.random() * 100,
+}));
+state.turnOrder = [];
+state.currentTurnSlot = 0;
+state.activeScientistId = 0;
+state.lastStolenGiftId = null;
+state.blockedPlayerIdsThisTurn = new Set();
+state.scansLeft = 3;
+state.rebuttalsLeft = 1;
+state.rumorsLeft = 1;
+state.rumorMode = false;
+state.hypedGiftId = null;
+state.stats = { stealsMade: 0, stealsBlocked: 0, giftsScanned: 0, cozySteals: 0 };
+state.particles = [];
+state.floatingTexts = [];
+state.speechBubble = null;
+state.scannerBeam = null;
+state.activeAnim = null;
+state.rebuttal = null;
+state.playerDrawRank = null;
+state.tubes = shuffle([1, 2, 3, 4, 5, 6]).map((num, idx) => ({ idx, num, revealed: false, picked: false }));
+state.logs = [];
+hideRebuttalOverlay();
+}
+function addLog(text, tone = 'normal') {
+state.logs.unshift({ text, tone, id: Math.random() });
+if (state.logs.length > 24) state.logs.pop();
+renderLog();
+}
+function showCanvasBanner(text, duration = 2200) {
+const el = document.getElementById('canvasBanner');
+const inner = document.getElementById('canvasBannerInner');
+inner.textContent = text;
+el.classList.remove('hidden');
+state.bannerTimer = Math.round(duration / 16);
+}
+function spawnParticles(x, y, colors, count = 14, speed = 1.6) {
+for (let i = 0; i < count; i++) {
+const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+const spd = speed * (0.45 + Math.random() * 0.85);
+state.particles.push({
+x, y,
+vx: Math.cos(ang) * spd,
+vy: Math.sin(ang) * spd - 0.8,
+gravity: 0.06,
+life: 24 + Math.floor(Math.random() * 20),
+maxLife: 44,
+color: colors[i % colors.length],
+size: Math.random() > 0.5 ? 2 : 1,
+});
+}
+}
+function spawnFloatingText(x, y, text, color = '#ffe169') {
+state.floatingTexts.push({ x, y, text, color, life: 56 });
+}
+function showSpeech(sciId, text, durationTicks = 135) {
+state.speechBubble = { sciId, text, timer: durationTicks };
+}
+function getGiftById(id) {
+return state.gifts.find(g => g.id === id) || null;
+}
+function getSci(id) {
+return state.scientists[id];
+}
+function getUnopenedGifts() {
+return state.gifts.filter(g => !g.opened);
+}
+function getStealableGifts(forSciId, isFinalSwap = false) {
+return state.gifts.filter(g => {
+if (!g.opened || g.ownerId === null) return false;
+if (g.ownerId === forSciId) return false;
+if (g.locked) return false;
+if (!isFinalSwap && g.id === state.lastStolenGiftId) return false;
+return true;
+});
+}
+function startNewParty(goDirectlyToDraw = false) {
+initParty();
+if (goDirectlyToDraw) {
+audio.init();
+audio.playBlip(660);
+audio.startBGM();
+state.phase = 'DRAW';
+addLog('Holiday White Elephant commenced! Pick a centrifuge tube to draw your turn number.', 'accent');
+} else {
+state.phase = 'TITLE';
+addLog('Welcome to the Biology Dept. Breakroom! Press Enter Party to begin.', 'normal');
+}
+updateAllUI();
+}
+function pickCentrifugeTube(tubeIdx) {
+if (state.phase !== 'DRAW' || state.playerDrawRank !== null) return;
+audio.init();
+audio.playUnwrap();
+const tube = state.tubes[tubeIdx];
+tube.picked = true;
+tube.revealed = true;
+state.playerDrawRank = tube.num;
+const order = new Array(6).fill(null);
+order[tube.num - 1] = 0;
+const aiPool = shuffle([1, 2, 3, 4, 5]);
+let aiIdx = 0;
+for (let i = 0; i < 6; i++) {
+if (order[i] === null) order[i] = aiPool[aiIdx++];
+}
+state.turnOrder = order;
+state.turnOrder.forEach((sciId, slot) => {
+state.scientists[sciId].drawNum = slot + 1;
+});
+const perk = tube.num === 1
+? 'You go FIRST and get the legendary #1 FINAL SWAP at the end!'
+: tube.num === 6
+? 'You go LAST with full intel on the breakroom!'
+: `You drew #${tube.num}! Watch for steals and aim to Cryo-Lock the Cozy Toes!`;
+addLog(`You drew Turn #${tube.num}! ${perk}`, 'gold');
+showCanvasBanner(`YOU DREW TURN #${tube.num}!`);
+spawnParticles(160, 120, ['#ffe169', '#54ff75', '#5ce1e6', '#e03c4b'], 22, 2.1);
+updateAllUI();
+}
+function beginReconPhase() {
+audio.playBlip(580);
+state.phase = 'RECON';
+addLog('Bio-Scanner online! Scan 3 mystery gifts on the table for thermal & molecular clues.', 'accent');
+showCanvasBanner('BIO-SCANNER READY · SCAN 3 GIFTS');
+updateAllUI();
+}
+function scanTableGift(slotIdx) {
+if (state.phase !== 'RECON' || state.scansLeft <= 0) return;
+const gift = state.gifts.find(g => g.slotIdx === slotIdx && !g.opened);
+if (!gift || gift.scanned) return;
+audio.playScan();
+gift.scanned = true;
+state.scansLeft--;
+state.stats.giftsScanned++;
+const pos = TABLE_SLOTS[slotIdx];
+state.scannerBeam = { targetX: pos.x + 7, targetY: pos.y + 7, timer: 24 };
+spawnParticles(pos.x + 7, pos.y + 7, ['#54ff75', '#5ce1e6', '#ffffff'], 10, 1.3);
+spawnFloatingText(pos.x + 7, pos.y - 4, gift.scanTag, '#54ff75');
+addLog(`Scan Gift #${slotIdx + 1}: ${gift.scanNote}`, gift.id === 'cozy_toes' ? 'gold' : 'accent');
+if (state.scansLeft === 0) {
+showCanvasBanner('RECON COMPLETE! LET THE EXCHANGE BEGIN!');
+schedule(() => startExchangeTurns(), 1100);
+}
+updateAllUI();
+}
+function startExchangeTurns() {
+if (state.phase !== 'RECON' && state.phase !== 'DRAW') return;
+audio.playBlip(740);
+state.currentTurnSlot = 0;
+state.lastStolenGiftId = null;
+startTurnForScientist(state.turnOrder[0]);
+}
+function startTurnForScientist(sciId) {
+state.activeScientistId = sciId;
+state.rumorMode = false;
+state.blockedPlayerIdsThisTurn = new Set();
+const sci = getSci(sciId);
+state.phase = 'TURN_ACTIVE';
+updateAllUI();
+if (sci.isPlayer) {
+const canSteal = getStealableGifts(0).length > 0;
+showCanvasBanner(canSteal ? 'YOUR TURN! UNWRAP OR STEAL!' : 'YOUR TURN! UNWRAP A GIFT!');
+} else {
+schedule(() => runAITurn(sciId), 850);
+}
+}
+function advanceToNextTurnSlot() {
+state.currentTurnSlot++;
+state.lastStolenGiftId = null;
+state.blockedPlayerIdsThisTurn = new Set();
+if (state.currentTurnSlot >= 6) {
+startFinalSwapPhase();
+} else {
+const nextSciId = state.turnOrder[state.currentTurnSlot];
+startTurnForScientist(nextSciId);
+}
+}
+function performUnwrap(sciId, slotIdx) {
+const gift = state.gifts.find(g => g.slotIdx === slotIdx && !g.opened);
+if (!gift) return;
+const sci = getSci(sciId);
+const slotPos = TABLE_SLOTS[slotIdx];
+state.phase = 'ANIMATING';
+state.rumorMode = false;
+updateAllUI();
+animateMoveScientist(sci, slotPos.x + 7, slotPos.y + 16, () => {
+gift.opened = true;
+gift.ownerId = sciId;
+sci.giftId = gift.id;
+state.lastStolenGiftId = null; // fresh unwrap ends steal chain
+if (gift.id === 'cozy_toes') {
+audio.playCozyFanfare();
+spawnParticles(slotPos.x + 7, slotPos.y + 6, ['#ffe169', '#e03c4b', '#ffffff', '#ff9f38'], 28, 2.4);
+spawnFloatingText(slotPos.x + 7, slotPos.y - 8, 'COZY TOES!!', '#ffe169');
+showCanvasBanner(`🧦 ${sci.name.toUpperCase()} FOUND THE COZY TOES!!`, 2600);
+sci.celebrating = true;
+} else if (gift.tier === 'gag') {
+audio.playGag();
+spawnParticles(slotPos.x + 7, slotPos.y + 6, ['#9b59d0', '#54ff75', '#ffe169'], 18, 1.5);
+spawnFloatingText(slotPos.x + 7, slotPos.y - 6, 'AGAR BEANS?!', '#9b59d0');
+showCanvasBanner(`🧪 ${sci.name.toUpperCase()} UNWRAPPED EXPIRED AGAR BEANS!`, 2300);
+sci.shocked = true;
+if (sci.isPlayer) {
+state.rebuttalsLeft++;
+addLog('Consolation Bonus: Unwrapping Expired Agar Beans granted +1 Peer Review Rebuttal!', 'accent');
+}
+} else {
+audio.playUnwrap();
+spawnParticles(slotPos.x + 7, slotPos.y + 6, ['#ffe169', '#5ce1e6', '#e03c4b', '#2ea85a'], 16, 1.7);
+spawnFloatingText(slotPos.x + 7, slotPos.y - 6, `+${gift.cozy} COZY`, '#5ce1e6');
+showCanvasBanner(`${sci.name.toUpperCase()} UNWRAPPED ${gift.shortName}!`, 1900);
+sci.celebrating = true;
+}
+showSpeech(sciId, gift.unwrapQuip, 145);
+addLog(`${sci.name} unwrapped ${gift.name} (${gift.cozy >= 0 ? '+' : ''}${gift.cozy} Cozy).`, gift.id === 'cozy_toes' ? 'gold' : gift.tier === 'gag' ? 'warn' : 'normal');
+updateAllUI();
+schedule(() => {
+sci.celebrating = false;
+sci.shocked = false;
+animateMoveScientist(sci, sci.homeX, sci.homeY, () => {
+advanceToNextTurnSlot();
+});
+}, gift.id === 'cozy_toes' ? 1250 : 850);
+});
+}
+function attemptSteal(stealerId, targetGiftId, isFinalSwap = false) {
+const gift = getGiftById(targetGiftId);
+if (!gift || !gift.opened || gift.locked || gift.ownerId === null) return;
+const stealer = getSci(stealerId);
+const victim = getSci(gift.ownerId);
+if (victim.isPlayer && !stealer.isPlayer && state.rebuttalsLeft > 0) {
+startRebuttalChallenge(stealerId, targetGiftId, isFinalSwap);
+return;
+}
+executeStealAnimation(stealerId, targetGiftId, isFinalSwap);
+}
+function executeStealAnimation(stealerId, targetGiftId, isFinalSwap = false) {
+const gift = getGiftById(targetGiftId);
+const stealer = getSci(stealerId);
+const victim = getSci(gift.ownerId);
+state.phase = 'ANIMATING';
+state.rumorMode = false;
+updateAllUI();
+animateMoveScientist(stealer, victim.homeX + (victim.homeX < 160 ? 16 : -16), victim.homeY, () => {
+audio.playSteal();
+spawnParticles(victim.homeX, victim.homeY - 6, ['#f4f7ff', '#ffe169', '#e03c4b'], 20, 2.0);
+spawnFloatingText(victim.homeX, victim.homeY - 18, isFinalSwap ? 'FINAL SWAP!' : 'YOINK!', '#ffe169');
+if (state.hypedGiftId === gift.id) state.hypedGiftId = null;
+if (isFinalSwap) {
+const stealerOldGift = getGiftById(stealer.giftId);
+stealer.giftId = gift.id;
+gift.ownerId = stealer.id;
+gift.steals++;
+if (gift.steals >= 3) gift.locked = true;
+if (stealerOldGift) {
+victim.giftId = stealerOldGift.id;
+stealerOldGift.ownerId = victim.id;
+} else {
+victim.giftId = null;
+}
+stealer.stealsCount++;
+if (stealer.isPlayer) state.stats.stealsMade++;
+if (gift.id === 'cozy_toes') state.stats.cozySteals++;
+stealer.celebrating = true;
+victim.shocked = true;
+showSpeech(stealer.id, gift.stealQuip, 150);
+addLog(`FINAL SWAP! ${stealer.name} swapped with ${victim.name} for ${gift.name}!`, gift.id === 'cozy_toes' ? 'gold' : 'accent');
+showCanvasBanner(`⚡ FINAL SWAP! ${stealer.name.toUpperCase()} TOOK ${gift.shortName}!`, 2400);
+updateAllUI();
+schedule(() => {
+stealer.celebrating = false;
+victim.shocked = false;
+animateMoveScientist(stealer, stealer.homeX, stealer.homeY, () => {
+finishParty();
+});
+}, 1150);
+return;
+}
+victim.giftId = null;
+stealer.giftId = gift.id;
+gift.ownerId = stealer.id;
+gift.steals++;
+stealer.stealsCount++;
+state.lastStolenGiftId = gift.id;
+if (stealer.isPlayer) state.stats.stealsMade++;
+if (gift.id === 'cozy_toes') state.stats.cozySteals++;
+let lockedNow = false;
+if (gift.steals >= 3) {
+gift.locked = true;
+lockedNow = true;
+audio.playFreeze();
+spawnParticles(stealer.x, stealer.y - 8, ['#5ce1e6', '#ffffff', '#3a75d4'], 24, 2.2);
+spawnFloatingText(stealer.x, stealer.y - 24, 'CRYO-LOCKED!', '#5ce1e6');
+}
+stealer.celebrating = true;
+victim.shocked = true;
+showSpeech(stealer.id, lockedNow ? 'CRYO-LOCKED AT -80°C! MINE FOREVER!' : gift.stealQuip, 145);
+addLog(
+`${stealer.name} stole ${gift.name} from ${victim.name}! (${gift.steals}/3 steals${lockedNow ? ' — CRYO-LOCKED!' : ''})`,
+lockedNow ? 'cryo' : (gift.id === 'cozy_toes' ? 'gold' : 'normal')
+);
+showCanvasBanner(
+lockedNow ? `❄ ${gift.shortName} CRYO-LOCKED BY ${stealer.name.toUpperCase()}!` : `⚡ ${stealer.name.toUpperCase()} STOLE ${gift.shortName}!`,
+2200
+);
+updateAllUI();
+schedule(() => {
+stealer.celebrating = false;
+animateMoveScientist(stealer, stealer.homeX, stealer.homeY, () => {
+victim.shocked = false;
+showSpeech(victim.id, STOLEN_FROM_QUIPS[Math.floor(Math.random() * STOLEN_FROM_QUIPS.length)], 105);
+startTurnForScientist(victim.id);
+});
+}, 950);
+});
+}
+function startRebuttalChallenge(stealerId, targetGiftId, isFinalSwap) {
+const stealer = getSci(stealerId);
+const gift = getGiftById(targetGiftId);
+state.phase = 'REBUTTAL';
+state.rebuttal = {
+stealerId,
+targetGiftId,
+isFinalSwap,
+pos: 5,
+dir: 1,
+speed: 2.35, // bounces smoothly across 0..100
+sweetLeft: 37,
+sweetWidth: 26,
+resolved: false,
+};
+const overlay = document.getElementById('rebuttalOverlay');
+const prompt = document.getElementById('rebuttalPrompt');
+const sweet = document.getElementById('rebuttalSweetSpot');
+prompt.textContent = `${stealer.name} is trying to ${isFinalSwap ? 'FINAL SWAP' : 'steal'} your ${gift.name}! Hit SPACE or click REBUT in the green zone!`;
+sweet.style.left = `${state.rebuttal.sweetLeft}%`;
+sweet.style.width = `${state.rebuttal.sweetWidth}%`;
+overlay.classList.remove('hidden');
+audio.playBlip(880, 0.08);
+updateAllUI();
+}
+function hideRebuttalOverlay() {
+document.getElementById('rebuttalOverlay').classList.add('hidden');
+}
+function resolveRebuttal(attempted) {
+if (state.phase !== 'REBUTTAL' || !state.rebuttal || state.rebuttal.resolved) return;
+const reb = state.rebuttal;
+reb.resolved = true;
+hideRebuttalOverlay();
+const stealer = getSci(reb.stealerId);
+const player = getSci(0);
+if (!attempted) {
+addLog(`You let ${stealer.name} take your gift — saving your Peer Review Rebuttal!`, 'normal');
+state.rebuttal = null;
+executeStealAnimation(reb.stealerId, reb.targetGiftId, reb.isFinalSwap);
+return;
+}
+state.rebuttalsLeft = Math.max(0, state.rebuttalsLeft - 1);
+const hit = reb.pos >= reb.sweetLeft && reb.pos <= (reb.sweetLeft + reb.sweetWidth);
+state.rebuttal = null;
+if (hit) {
+audio.playDeflect();
+state.stats.stealsBlocked++;
+const quip = REBUTTAL_QUIPS[Math.floor(Math.random() * REBUTTAL_QUIPS.length)];
+showSpeech(0, quip, 150);
+spawnParticles(player.homeX, player.homeY - 6, ['#54ff75', '#ffe169', '#ffffff'], 24, 2.2);
+spawnFloatingText(player.homeX, player.homeY - 22, 'REBUTTED!!', '#54ff75');
+showCanvasBanner('🛡 PEER REVIEW REBUTTAL SUCCEEDED! STEAL BLOCKED!', 2300);
+addLog(`PEER REVIEW REBUTTAL! You blocked ${stealer.name}'s steal: "${quip}"`, 'accent');
+state.blockedPlayerIdsThisTurn.add(stealer.id);
+stealer.shocked = true;
+updateAllUI();
+schedule(() => {
+stealer.shocked = false;
+if (reb.isFinalSwap) {
+addLog(`${stealer.name} backed off from the Final Swap!`, 'accent');
+finishParty();
+} else {
+state.phase = 'TURN_ACTIVE';
+runAITurn(stealer.id);
+}
+}, 1100);
+} else {
+audio.playFail();
+spawnFloatingText(player.homeX, player.homeY - 20, 'OVERRULED!', '#e03c4b');
+showCanvasBanner('Rebuttal missed! Overruled by the Holiday Committee!', 1800);
+addLog(`Your Peer Review Rebuttal missed! ${stealer.name} pushes through!`, 'warn');
+executeStealAnimation(reb.stealerId, reb.targetGiftId, reb.isFinalSwap);
+}
+}
+function scoreGiftForAI(ai, gift) {
+let score = gift.cozy;
+if (ai.favorites && ai.favorites.includes(gift.id)) score += 28;
+if (gift.id === 'cozy_toes') score += 45; // Everyone craves the Cozy Toes!
+if (gift.id === state.hypedGiftId) score += 70; // Player's Lab Rumor bait!
+if (gift.steals === 2) score += 20; // Tempting Cryo-Lock opportunity!
+score += (Math.random() - 0.5) * 18;
+return score;
+}
+function runAITurn(sciId) {
+const ai = getSci(sciId);
+const unopened = getUnopenedGifts();
+let stealables = getStealableGifts(sciId);
+if (state.blockedPlayerIdsThisTurn.has(sciId)) {
+stealables = stealables.filter(g => g.ownerId !== 0);
+}
+let bestGift = null;
+let bestScore = -999;
+for (const g of stealables) {
+const sc = scoreGiftForAI(ai, g);
+if (sc > bestScore) {
+bestScore = sc;
+bestGift = g;
+}
+}
+const stealThreshold = unopened.length === 0 ? -999 : 76;
+if (bestGift && bestScore >= stealThreshold) {
+attemptSteal(sciId, bestGift.id, false);
+} else if (unopened.length > 0) {
+const pick = unopened[Math.floor(Math.random() * unopened.length)];
+performUnwrap(sciId, pick.slotIdx);
+} else if (bestGift) {
+attemptSteal(sciId, bestGift.id, false);
+} else {
+advanceToNextTurnSlot();
+}
+}
+function startFinalSwapPhase() {
+const firstId = state.turnOrder[0];
+const firstSci = getSci(firstId);
+const currentGift = getGiftById(firstSci.giftId);
+const swapTargets = getStealableGifts(firstId, true);
+if ((currentGift && currentGift.locked) || swapTargets.length === 0) {
+addLog(`Turn #1 (${firstSci.name}) already holds a locked treasure — no Final Swap needed!`, 'accent');
+finishParty();
+return;
+}
+state.phase = 'FINAL_SWAP';
+state.activeScientistId = firstId;
+addLog(`FINAL SWAP! As Turn #1, ${firstSci.name} may swap with ANY unlocked gift!`, 'gold');
+showCanvasBanner(`★ #1 FINAL SWAP: ${firstSci.name.toUpperCase()} DECIDES!`, 2600);
+updateAllUI();
+if (!firstSci.isPlayer) {
+schedule(() => {
+const myScore = currentGift ? scoreGiftForAI(firstSci, currentGift) : 0;
+let best = null;
+let bestScore = myScore + 12;
+for (const g of swapTargets) {
+const sc = scoreGiftForAI(firstSci, g);
+if (sc > bestScore) {
+bestScore = sc;
+best = g;
+}
+}
+if (best) {
+attemptSteal(firstId, best.id, true);
+} else {
+showSpeech(firstId, `I'm happy with my ${currentGift.shortName}!`, 120);
+addLog(`${firstSci.name} declined the Final Swap and kept ${currentGift.name}.`, 'normal');
+schedule(() => finishParty(), 1000);
+}
+}, 1150);
+}
+}
+function finishParty() {
+state.phase = 'RESULTS';
+const player = getSci(0);
+const playerGift = getGiftById(player.giftId);
+if (playerGift && playerGift.id === 'cozy_toes') {
+audio.playVictory();
+player.celebrating = true;
+showCanvasBanner('🎉 OPERATION COZY TOES: COMPLETE SUCCESS!!', 5000);
+addLog('MISSION ACCOMPLISHED! You won the legendary Thermophile Cozy Toes!', 'gold');
+} else if (playerGift && playerGift.cozy >= 65) {
+audio.playCozyFanfare();
+player.celebrating = true;
+showCanvasBanner(`✨ HOMEOSTASIS ACHIEVED: ${playerGift.shortName}!`, 4000);
+addLog(`Party Complete! You head back to the lab with ${playerGift.name} (+${playerGift.cozy} Cozy).`, 'accent');
+} else if (playerGift && playerGift.tier === 'gag') {
+audio.playGag();
+player.shocked = true;
+showCanvasBanner('🏆 IG NOBEL SURVIVOR: EXPIRED AGAR BEANS!', 4000);
+addLog('Party Complete! You survived with Expired Agar Jelly Beans — true White Elephant spirit!', 'warn');
+} else {
+audio.playUnwrap();
+showCanvasBanner(`🎁 PARTY COMPLETE! YOU WON ${playerGift ? playerGift.shortName : 'FRIENDSHIP'}!`, 4000);
+addLog(`Party Complete! You went home with ${playerGift ? playerGift.name : 'holiday spirit'}.`, 'normal');
+}
+spawnParticles(160, 88, ['#ffe169', '#e03c4b', '#54ff75', '#5ce1e6', '#ff77a8'], 36, 2.5);
+updateAllUI();
+}
+function triggerLabRumorOnGift(giftId) {
+if (state.rumorsLeft <= 0) return;
+const gift = getGiftById(giftId);
+if (!gift || !gift.opened || gift.locked || gift.ownerId === 0) return;
+audio.playBlip(780, 0.08);
+audio.playBlip(980, 0.09);
+state.rumorsLeft--;
+state.rumorMode = false;
+state.hypedGiftId = gift.id;
+const owner = getSci(gift.ownerId);
+showSpeech(0, `Psst! ${owner.short}'s ${gift.shortName} is peer-reviewed GOLD!`, 140);
+spawnFloatingText(owner.homeX, owner.homeY - 22, 'HYPED!!', '#ff77a8');
+addLog(`LAB RUMOR! You hyped ${owner.name}'s ${gift.name} — rivals are tempted to steal it!`, 'accent');
+updateAllUI();
+}
+function animateMoveScientist(sci, targetX, targetY, onDone) {
+sci.walking = true;
+const startX = sci.x;
+const startY = sci.y;
+const dist = Math.hypot(targetX - startX, targetY - startY);
+const totalFrames = Math.max(10, Math.round((dist / 3.2) / state.speedMult));
+state.activeAnim = {
+sci, startX, startY, targetX, targetY, frame: 0, totalFrames, onDone,
+};
+}
+function drawBreakroomBackground(tick) {
+ctx.fillStyle = '#252945';
+ctx.fillRect(0, 0, 320, 94);
+ctx.fillStyle = '#2b3050';
+for (let x = 0; x < 320; x += 16) {
+ctx.fillRect(x, 0, 8, 66);
+}
+ctx.fillStyle = '#573226';
+ctx.fillRect(0, 66, 320, 28);
+ctx.fillStyle = '#734433';
+ctx.fillRect(0, 66, 320, 3);
+ctx.fillStyle = '#42231a';
+for (let x = 0; x < 320; x += 20) {
+ctx.fillRect(x, 69, 2, 25);
+}
+for (let y = 94; y < 200; y += 12) {
+for (let x = 0; x < 320; x += 16) {
+const alt = ((Math.floor(x / 16) + Math.floor((y - 94) / 12)) % 2) === 0;
+ctx.fillStyle = alt ? '#453538' : '#3a2c30';
+ctx.fillRect(x, y, 16, 12);
+}
+}
+ctx.fillStyle = '#7d1e2e';
+ctx.fillRect(88, 108, 144, 54);
+ctx.fillStyle = '#b52b3d';
+ctx.fillRect(92, 112, 136, 46);
+ctx.fillStyle = '#f4c542';
+ctx.fillRect(90, 110, 140, 1);
+ctx.fillRect(90, 159, 140, 1);
+ctx.fillRect(90, 110, 1, 50);
+ctx.fillRect(229, 110, 1, 50);
+ctx.fillStyle = '#14121d';
+ctx.fillRect(19, 13, 66, 48);
+ctx.fillStyle = '#141c3d';
+ctx.fillRect(21, 15, 62, 44);
+ctx.fillStyle = '#ffe169';
+ctx.fillRect(68, 20, 6, 6);
+ctx.fillStyle = '#141c3d';
+ctx.fillRect(70, 20, 4, 4);
+ctx.fillStyle = (Math.floor(tick / 20) % 2 === 0) ? '#f4f7ff' : '#96a8d6';
+ctx.fillRect(28, 21, 1, 1);
+ctx.fillRect(46, 18, 1, 1);
+ctx.fillRect(58, 26, 1, 1);
+ctx.fillStyle = '#dce6f5';
+ctx.fillRect(21, 50, 62, 9);
+ctx.fillStyle = '#1a4a3a';
+ctx.fillRect(30, 44, 7, 7);
+ctx.fillRect(32, 41, 3, 3);
+ctx.fillStyle = '#ffffff';
+for (const s of state.snowflakes) {
+s.y += s.sp;
+if (s.y > 57) { s.y = 16; s.x = 22 + Math.random() * 60; }
+ctx.fillRect(Math.floor(s.x), Math.floor(s.y), 1, 1);
+}
+ctx.fillStyle = '#8c6244';
+ctx.fillRect(20, 14, 64, 2);
+ctx.fillRect(20, 58, 64, 3);
+ctx.fillRect(20, 14, 2, 46);
+ctx.fillRect(82, 14, 2, 46);
+ctx.fillRect(51, 15, 2, 44);
+ctx.fillRect(21, 36, 62, 2);
+ctx.fillStyle = '#14121d';
+ctx.fillRect(97, 37, 58, 57);
+ctx.fillStyle = '#853838';
+ctx.fillRect(99, 43, 54, 51);
+ctx.fillStyle = '#632626';
+for (let by = 46; by < 92; by += 6) {
+ctx.fillRect(99, by, 54, 1);
+const off = (by % 12 === 0) ? 0 : 6;
+for (let bx = 102 + off; bx < 152; bx += 12) ctx.fillRect(bx, by, 1, 6);
+}
+ctx.fillStyle = '#8c6244';
+ctx.fillRect(95, 38, 62, 5);
+ctx.fillStyle = '#b07e58';
+ctx.fillRect(96, 38, 60, 2);
+ctx.fillStyle = '#14121d';
+ctx.fillRect(109, 64, 34, 30);
+const fFrame = Math.floor(tick / 6) % 4;
+ctx.fillStyle = '#d93848';
+ctx.fillRect(114, 78 - (fFrame % 2), 24, 14);
+ctx.fillStyle = '#ff9f38';
+ctx.fillRect(117, 74 + (fFrame % 2), 18, 16);
+ctx.fillRect(121 + (fFrame - 1), 69, 8, 7);
+ctx.fillStyle = '#ffe169';
+ctx.fillRect(120, 79 - (fFrame % 2), 12, 11);
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(123, 84, 6, 6);
+ctx.fillStyle = fFrame % 2 === 0 ? 'rgba(255, 165, 60, 0.14)' : 'rgba(255, 195, 80, 0.18)';
+ctx.fillRect(102, 94, 48, 12);
+const stockCols = ['#e03c4b', '#2ea85a', '#5ce1e6', '#e03c4b'];
+stockCols.forEach((col, i) => {
+const sx = 104 + i * 12;
+ctx.fillStyle = '#f4f7ff';
+ctx.fillRect(sx, 43, 5, 2);
+ctx.fillStyle = col;
+ctx.fillRect(sx, 45, 5, 6);
+ctx.fillRect(sx + 2, 49, 5, 3);
+});
+ctx.fillStyle = '#14121d';
+ctx.fillRect(165, 17, 72, 44);
+ctx.fillStyle = '#dce6f5';
+ctx.fillRect(167, 19, 68, 40);
+ctx.fillStyle = '#b4c3db';
+ctx.fillRect(167, 57, 68, 2);
+for (let dx = 0; dx < 28; dx += 2) {
+const s1 = Math.round(Math.sin(dx * 0.35) * 4);
+ctx.fillStyle = '#3a75d4';
+ctx.fillRect(172 + dx, 31 + s1, 2, 2);
+ctx.fillStyle = '#d93848';
+ctx.fillRect(172 + dx, 31 - s1, 2, 2);
+if (dx % 4 === 0) {
+ctx.fillStyle = '#2ea85a';
+ctx.fillRect(172 + dx, Math.min(31 + s1, 31 - s1), 1, Math.abs(s1 * 2) + 1);
+}
+}
+drawPixelText(ctx, 'COZY', 206, 24, '#9e1f30', 1, 'left', null);
+drawPixelText(ctx, 'LAB!', 206, 34, '#1a6b3a', 1, 'left', null);
+drawPixelText(ctx, '37C=OK', 173, 47, '#3a75d4', 1, 'left', null);
+ctx.fillStyle = '#573226';
+ctx.fillRect(272, 82, 8, 12);
+const tiers = [
+{ y: 24, w: 12 }, { y: 31, w: 20 }, { y: 40, w: 28 },
+{ y: 51, w: 36 }, { y: 63, w: 44 }, { y: 74, w: 50 },
+];
+tiers.forEach((t) => {
+const tx = 276 - t.w / 2;
+ctx.fillStyle = '#14121d';
+ctx.fillRect(tx - 1, t.y - 1, t.w + 2, 11);
+ctx.fillStyle = '#1a6b3a';
+ctx.fillRect(tx, t.y, t.w, 10);
+ctx.fillStyle = '#2ea85a';
+ctx.fillRect(tx + 2, t.y + 1, t.w - 4, 6);
+});
+const gfpPulse = Math.floor(tick / 12) % 2 === 0;
+ctx.fillStyle = gfpPulse ? '#54ff75' : '#ffe169';
+ctx.fillRect(274, 15, 4, 8);
+ctx.fillRect(272, 17, 8, 4);
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(275, 18, 2, 2);
+const ornaments = [
+[273, 34, '#e03c4b'], [280, 37, '#ffe169'], [268, 46, '#5ce1e6'],
+[278, 48, '#ff77a8'], [284, 56, '#e03c4b'], [264, 58, '#ffe169'],
+[274, 64, '#54ff75'], [288, 70, '#5ce1e6'], [260, 74, '#e03c4b'],
+[271, 78, '#ffe169'], [283, 79, '#ff77a8'],
+];
+ornaments.forEach(([ox, oy, col], idx) => {
+const lit = ((Math.floor(tick / 16) + idx) % 3) !== 0;
+ctx.fillStyle = lit ? col : '#18382a';
+ctx.fillRect(ox, oy, 3, 3);
+if (lit) {
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(ox, oy, 1, 1);
+}
+});
+ctx.fillStyle = '#14121d';
+for (let x = 0; x < 320; x += 2) {
+const sag = Math.round(Math.sin((x % 64) / 64 * Math.PI) * 6);
+ctx.fillRect(x, 3 + sag, 2, 1);
+}
+const bulbCols = ['#e03c4b', '#ffe169', '#54ff75', '#5ce1e6'];
+for (let i = 0; i < 20; i++) {
+const bx = 8 + i * 16;
+const sag = Math.round(Math.sin((bx % 64) / 64 * Math.PI) * 6);
+const col = bulbCols[i % 4];
+const bright = ((Math.floor(tick / 18) + i) % 2) === 0;
+if (bright) {
+ctx.fillStyle = col;
+ctx.fillRect(bx - 1, 5 + sag, 3, 4);
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(bx, 6 + sag, 1, 1);
+} else {
+ctx.fillStyle = '#383d59';
+ctx.fillRect(bx, 5 + sag, 2, 3);
+}
+}
+}
+function drawGiftTable(tick) {
+ctx.fillStyle = 'rgba(0,0,0,0.4)';
+ctx.fillRect(102, 152, 116, 6);
+ctx.fillStyle = '#42231a';
+ctx.fillRect(106, 148, 5, 8);
+ctx.fillRect(209, 148, 5, 8);
+ctx.fillStyle = '#14121d';
+ctx.fillRect(101, 110, 118, 41);
+ctx.fillStyle = '#c42b3c';
+ctx.fillRect(103, 112, 114, 37);
+ctx.fillStyle = '#9e1f30';
+ctx.fillRect(103, 143, 114, 6);
+ctx.fillStyle = '#ffe169';
+ctx.fillRect(103, 141, 114, 2);
+ctx.fillStyle = '#d93848';
+ctx.fillRect(105, 114, 110, 26);
+const playerCanPickTable =
+(state.phase === 'RECON' && state.scansLeft > 0) ||
+(state.phase === 'TURN_ACTIVE' && state.activeScientistId === 0 && !state.rumorMode);
+state.gifts.forEach((gift) => {
+if (gift.opened) return;
+const pos = TABLE_SLOTS[gift.slotIdx];
+const isHover = playerCanPickTable && state.hoverTableIdx === gift.slotIdx && !(state.phase === 'RECON' && gift.scanned);
+const wiggle = ((tick + Math.floor(gift.wiggleOffset)) % 95 < 8)
+? (Math.floor(tick / 2) % 2 === 0 ? -1 : 0) : 0;
+drawWrappedBox(ctx, pos.x, pos.y, gift.wrapStyle, wiggle, isHover);
+if (gift.scanned) {
+ctx.fillStyle = '#14121d';
+ctx.fillRect(pos.x - 2, pos.y - 8, 19, 8);
+ctx.fillStyle = gift.id === 'cozy_toes' ? '#ffe169' : '#54ff75';
+const shortTag = gift.id === 'cozy_toes' ? '37C'
+: gift.id === 'stirrer_coaster' ? '65C'
+: gift.id === 'agar_beans' ? 'HAZ'
+: gift.id === 'gfp_mug' ? 'GFP'
+: gift.id === 'tardigrade' ? 'SFT'
+: 'OK?';
+drawPixelText(ctx, shortTag, pos.x + 7, pos.y - 7, gift.id === 'cozy_toes' ? '#ffe169' : '#54ff75', 1, 'center', null);
+}
+if (isHover) {
+const ay = pos.y - 7 + Math.round(Math.sin(tick * 0.25) * 2);
+ctx.fillStyle = '#ffe169';
+ctx.fillRect(pos.x + 4, ay - 3, 6, 2);
+ctx.fillRect(pos.x + 5, ay - 1, 4, 2);
+ctx.fillRect(pos.x + 6, ay + 1, 2, 1);
+}
+});
+}
+function drawScientistsAndGifts(tick) {
+const sorted = state.scientists.slice().sort((a, b) => a.y - b.y);
+const stealableIds = (state.phase === 'TURN_ACTIVE' && state.activeScientistId === 0)
+? new Set(getStealableGifts(0, false).map(g => g.id))
+: (state.phase === 'FINAL_SWAP' && state.activeScientistId === 0)
+? new Set(getStealableGifts(0, true).map(g => g.id))
+: new Set();
+sorted.forEach((sci) => {
+if ((state.phase === 'TURN_ACTIVE' || state.phase === 'FINAL_SWAP') && state.activeScientistId === sci.id) {
+ctx.fillStyle = Math.floor(tick / 12) % 2 === 0 ? 'rgba(255, 225, 105, 0.35)' : 'rgba(84, 255, 117, 0.28)';
+ctx.fillRect(Math.floor(sci.x - 10), Math.floor(sci.y - 1), 20, 6);
+}
+drawScientistSprite(ctx, sci, sci.x, sci.y, tick, sci.walking, sci.celebrating, sci.shocked);
+const label = sci.isPlayer ? `YOU${sci.drawNum ? '#' + sci.drawNum : ''}` : `${sci.short.slice(0, 5)}${sci.drawNum ? '#' + sci.drawNum : ''}`;
+drawPixelText(ctx, label, sci.x, sci.y + 5, sci.isPlayer ? '#ffe169' : '#dce6f5', 1, 'center');
+if (sci.giftId) {
+const gift = getGiftById(sci.giftId);
+if (gift) {
+const gx = Math.floor(sci.homeX + sci.giftDx);
+const gy = Math.floor(sci.homeY + sci.giftDy - 10);
+const isTargetable =
+(state.rumorMode && !sci.isPlayer && !gift.locked) ||
+(!state.rumorMode && stealableIds.has(gift.id));
+const isHover = isTargetable && state.hoverSciId === sci.id;
+if (gift.id === 'cozy_toes') {
+ctx.fillStyle = Math.floor(tick / 10) % 2 === 0 ? 'rgba(255, 225, 105, 0.35)' : 'rgba(255, 159, 56, 0.22)';
+ctx.fillRect(gx - 2, gy - 2, 18, 18);
+const wy = gy - 4 - (Math.floor(tick / 6) % 5);
+ctx.fillStyle = '#ffe169';
+ctx.fillRect(gx + 3, wy, 1, 2);
+ctx.fillRect(gx + 10, wy + 1, 1, 2);
+}
+if (isHover) {
+ctx.fillStyle = state.rumorMode ? '#ff77a8' : '#ffe169';
+ctx.fillRect(gx - 2, gy - 2, 18, 18);
+}
+ctx.fillStyle = 'rgba(20, 18, 29, 0.55)';
+ctx.fillRect(gx - 1, gy - 1, 16, 16);
+drawSpriteGrid(ctx, GIFT_SPRITES[gift.id], gx, gy, 1);
+if (gift.locked) {
+drawLockIcon(ctx, gx + 10, gy - 3);
+} else if (gift.steals > 0) {
+for (let p = 0; p < 3; p++) {
+ctx.fillStyle = p < gift.steals ? '#e03c4b' : '#3a4060';
+ctx.fillRect(gx + 2 + p * 4, gy + 15, 3, 2);
+}
+}
+if (state.hypedGiftId === gift.id) {
+drawPixelText(ctx, 'HOT!', gx + 7, gy - 8, '#ff77a8', 1, 'center');
+}
+if (isHover) {
+drawPixelText(ctx, state.rumorMode ? 'HYPE' : 'STEAL', gx + 7, gy - 9, state.rumorMode ? '#ff77a8' : '#ffe169', 1, 'center');
+}
+}
+}
+});
+}
+function drawTitleScreen(tick) {
+drawBreakroomBackground(tick);
+ctx.fillStyle = 'rgba(15, 17, 34, 0.58)';
+ctx.fillRect(0, 0, 320, 200);
+for (const c of state.titleConfetti) {
+c.y += c.sp;
+if (c.y > 200) { c.y = -4; c.x = Math.random() * 320; }
+ctx.fillStyle = c.col;
+ctx.fillRect(Math.floor(c.x), Math.floor(c.y), 2, 2);
+}
+const bob = Math.round(Math.sin(tick * 0.08) * 3);
+ctx.fillStyle = 'rgba(255, 225, 105, 0.16)';
+ctx.fillRect(128, 70 + bob, 64, 52);
+ctx.fillStyle = 'rgba(255, 225, 105, 0.28)';
+ctx.fillRect(136, 76 + bob, 48, 40);
+drawSpriteGrid(ctx, GIFT_SPRITES.cozy_toes, 139, 76 + bob, 3);
+drawScientistSprite(ctx, state.scientists[0], 92, 134, tick, false, true, false);
+drawScientistSprite(ctx, state.scientists[2], 228, 134, tick, false, true, false);
+ctx.fillStyle = '#14121d';
+ctx.fillRect(30, 16, 260, 44);
+ctx.fillStyle = '#9e1f30';
+ctx.fillRect(32, 18, 256, 40);
+ctx.fillStyle = '#ffe169';
+ctx.fillRect(32, 18, 256, 2);
+ctx.fillRect(32, 56, 256, 2);
+drawPixelText(ctx, 'OPERATION:', 160, 24, '#ffe169', 1, 'center');
+drawPixelText(ctx, 'COZY TOES', 160, 36, '#ffffff', 2, 'center', '#14121d');
+drawPixelText(ctx, 'BIO-LAB WHITE ELEPHANT', 160, 146, '#5ce1e6', 1, 'center');
+if (Math.floor(tick / 22) % 2 === 0) {
+drawPixelText(ctx, 'CLICK ENTER PARTY BELOW!', 160, 166, '#ffe169', 1, 'center');
+}
+}
+function drawTubeDrawOverlay(tick) {
+ctx.fillStyle = 'rgba(14, 16, 30, 0.72)';
+ctx.fillRect(0, 0, 320, 200);
+ctx.fillStyle = '#171b33';
+ctx.fillRect(24, 24, 272, 152);
+ctx.fillStyle = '#ffe169';
+ctx.fillRect(24, 24, 272, 2);
+ctx.fillRect(24, 174, 272, 2);
+drawPixelText(ctx, 'DRAW YOUR TURN NUMBER!', 160, 34, '#ffe169', 1, 'center');
+drawPixelText(ctx, 'PICK A CENTRIFUGE TUBE', 160, 46, '#5ce1e6', 1, 'center');
+const liquidCols = ['#e03c4b', '#54ff75', '#5ce1e6', '#ffe169', '#ff77a8', '#9b59d0'];
+state.tubes.forEach((tube, idx) => {
+const tx = 48 + idx * 42;
+const wobble = !tube.picked ? Math.round(Math.sin(tick * 0.1 + idx) * 2) : -4;
+const ty = 78 + wobble;
+ctx.fillStyle = tube.picked ? '#ffe169' : '#14121d';
+ctx.fillRect(tx - 1, ty - 1, 18, 42);
+ctx.fillStyle = '#c6d1e8';
+ctx.fillRect(tx, ty, 16, 6);
+ctx.fillStyle = '#dce6f5';
+ctx.fillRect(tx + 2, ty + 6, 12, 30);
+ctx.fillRect(tx + 4, ty + 36, 8, 4);
+ctx.fillStyle = liquidCols[idx];
+ctx.fillRect(tx + 4, ty + 16, 8, 19);
+ctx.fillRect(tx + 5, ty + 35, 6, 4);
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(tx + 3, ty + 8, 2, 24);
+if (tube.revealed) {
+drawPixelText(ctx, `#${tube.num}`, tx + 8, ty + 46, '#ffe169', 1, 'center');
+} else {
+drawPixelText(ctx, '?', tx + 8, ty + 46, '#c6d1e8', 1, 'center');
+}
+});
+if (state.playerDrawRank !== null) {
+drawPixelText(ctx, `YOU DREW TURN #${state.playerDrawRank}!`, 160, 148, '#54ff75', 1, 'center');
+drawPixelText(ctx, 'CLICK START RECON BELOW', 160, 160, '#f4f7ff', 1, 'center');
+}
+}
+function drawEffects(tick) {
+if (state.scannerBeam && state.scannerBeam.timer > 0) {
+const b = state.scannerBeam;
+const p = getSci(0);
+ctx.strokeStyle = b.timer % 2 === 0 ? '#54ff75' : '#5ce1e6';
+ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.moveTo(p.x + 6, p.y - 6);
+ctx.lineTo(b.targetX, b.targetY);
+ctx.stroke();
+ctx.fillStyle = 'rgba(84, 255, 117, 0.35)';
+ctx.fillRect(b.targetX - 9, b.targetY - 9, 18, 18);
+b.timer--;
+}
+for (let i = state.particles.length - 1; i >= 0; i--) {
+const pt = state.particles[i];
+pt.x += pt.vx;
+pt.y += pt.vy;
+pt.vy += pt.gravity;
+pt.life--;
+if (pt.life <= 0) {
+state.particles.splice(i, 1);
+continue;
+}
+ctx.fillStyle = pt.color;
+ctx.fillRect(Math.floor(pt.x), Math.floor(pt.y), pt.size, pt.size);
+}
+for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+const ft = state.floatingTexts[i];
+ft.y -= 0.35;
+ft.life--;
+if (ft.life <= 0) {
+state.floatingTexts.splice(i, 1);
+continue;
+}
+drawPixelText(ctx, ft.text, ft.x, ft.y, ft.color, 1, 'center');
+}
+if (state.speechBubble && state.speechBubble.timer > 0) {
+state.speechBubble.timer--;
+const sci = getSci(state.speechBubble.sciId);
+const raw = state.speechBubble.text;
+const msg = raw.length > 34 ? raw.slice(0, 32) + '..' : raw;
+const bw = Math.min(240, Math.max(76, msg.length * 6 + 10));
+const bx = Math.max(8, Math.min(312 - bw, Math.floor(sci.x - bw / 2)));
+const by = Math.max(12, Math.floor(sci.y - 34));
+ctx.fillStyle = '#14121d';
+ctx.fillRect(bx - 1, by - 1, bw + 2, 15);
+ctx.fillStyle = '#f4f7ff';
+ctx.fillRect(bx, by, bw, 13);
+const tx = Math.max(bx + 4, Math.min(bx + bw - 6, Math.floor(sci.x)));
+ctx.fillStyle = '#14121d';
+ctx.fillRect(tx, by + 13, 4, 3);
+ctx.fillStyle = '#f4f7ff';
+ctx.fillRect(tx + 1, by + 13, 2, 2);
+drawPixelText(ctx, msg, bx + 5, by + 3, '#14121d', 1, 'left', null);
+}
+if (state.phase === 'RECON' && state.hoverTableIdx >= 0 && state.scansLeft > 0) {
+const gift = state.gifts.find(g => g.slotIdx === state.hoverTableIdx && !g.opened);
+if (gift && !gift.scanned) {
+const pos = TABLE_SLOTS[state.hoverTableIdx];
+ctx.fillStyle = tick % 10 < 5 ? '#54ff75' : '#5ce1e6';
+ctx.fillRect(pos.x - 2, pos.y - 1, 4, 1);
+ctx.fillRect(pos.x - 2, pos.y - 1, 1, 4);
+ctx.fillRect(pos.x + 12, pos.y - 1, 4, 1);
+ctx.fillRect(pos.x + 15, pos.y - 1, 1, 4);
+ctx.fillRect(pos.x - 2, pos.y + 13, 4, 1);
+ctx.fillRect(pos.x - 2, pos.y + 10, 1, 4);
+ctx.fillRect(pos.x + 12, pos.y + 13, 4, 1);
+ctx.fillRect(pos.x + 15, pos.y + 10, 1, 4);
+}
+}
+}
+function renderFrame() {
+state.tick++;
+if (state.activeAnim) {
+const a = state.activeAnim;
+a.frame++;
+const t = Math.min(1, a.frame / a.totalFrames);
+const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+a.sci.x = a.startX + (a.targetX - a.startX) * ease;
+a.sci.y = a.startY + (a.targetY - a.startY) * ease;
+if (t >= 1) {
+a.sci.x = a.targetX;
+a.sci.y = a.targetY;
+a.sci.walking = false;
+const done = a.onDone;
+state.activeAnim = null;
+if (done) done();
+}
+}
+if (state.phase === 'REBUTTAL' && state.rebuttal && !state.rebuttal.resolved) {
+const r = state.rebuttal;
+r.pos += r.dir * r.speed;
+if (r.pos >= 96) { r.pos = 96; r.dir = -1; }
+if (r.pos <= 2) { r.pos = 2; r.dir = 1; }
+const needle = document.getElementById('rebuttalNeedle');
+if (needle) needle.style.left = `${r.pos}%`;
+}
+if (state.bannerTimer > 0) {
+state.bannerTimer--;
+if (state.bannerTimer === 0) {
+document.getElementById('canvasBanner').classList.add('hidden');
+}
+}
+ctx.clearRect(0, 0, 320, 200);
+if (state.phase === 'TITLE') {
+drawTitleScreen(state.tick);
+} else {
+drawBreakroomBackground(state.tick);
+drawGiftTable(state.tick);
+drawScientistsAndGifts(state.tick);
+if (state.phase === 'DRAW') {
+drawTubeDrawOverlay(state.tick);
+}
+drawEffects(state.tick);
+}
+requestAnimationFrame(renderFrame);
+}
+function getCanvasCoords(evt) {
+const rect = canvas.getBoundingClientRect();
+return {
+x: ((evt.clientX - rect.left) / rect.width) * 320,
+y: ((evt.clientY - rect.top) / rect.height) * 200,
+};
+}
+canvas.addEventListener('mousemove', (evt) => {
+const { x, y } = getCanvasCoords(evt);
+state.hoverTableIdx = -1;
+state.hoverSciId = -1;
+for (let i = 0; i < TABLE_SLOTS.length; i++) {
+const p = TABLE_SLOTS[i];
+if (x >= p.x - 3 && x <= p.x + 17 && y >= p.y - 3 && y <= p.y + 16) {
+state.hoverTableIdx = i;
+break;
+}
+}
+for (const sci of state.scientists) {
+if (!sci.giftId) continue;
+const gx = sci.homeX + sci.giftDx;
+const gy = sci.homeY + sci.giftDy - 10;
+if (
+(x >= gx - 4 && x <= gx + 18 && y >= gy - 4 && y <= gy + 18) ||
+(x >= sci.homeX - 10 && x <= sci.homeX + 10 && y >= sci.homeY - 18 && y <= sci.homeY + 6)
+) {
+state.hoverSciId = sci.id;
+break;
+}
+}
+});
+canvas.addEventListener('mouseleave', () => {
+state.hoverTableIdx = -1;
+state.hoverSciId = -1;
+});
+canvas.addEventListener('click', (evt) => {
+audio.init();
+const { x, y } = getCanvasCoords(evt);
+if (state.phase === 'TITLE') {
+startNewParty(true);
+return;
+}
+if (state.phase === 'DRAW' && state.playerDrawRank === null) {
+for (let idx = 0; idx < 6; idx++) {
+const tx = 48 + idx * 42;
+if (x >= tx - 4 && x <= tx + 22 && y >= 70 && y <= 132) {
+pickCentrifugeTube(idx);
+return;
+}
+}
+return;
+}
+if (state.phase === 'RECON') {
+for (let i = 0; i < TABLE_SLOTS.length; i++) {
+const p = TABLE_SLOTS[i];
+if (x >= p.x - 3 && x <= p.x + 17 && y >= p.y - 3 && y <= p.y + 16) {
+scanTableGift(i);
+return;
+}
+}
+return;
+}
+if (state.rumorMode && state.rumorsLeft > 0) {
+for (const sci of state.scientists) {
+if (sci.isPlayer || !sci.giftId) continue;
+const gx = sci.homeX + sci.giftDx;
+const gy = sci.homeY + sci.giftDy - 10;
+if (
+(x >= gx - 5 && x <= gx + 19 && y >= gy - 5 && y <= gy + 19) ||
+(x >= sci.homeX - 11 && x <= sci.homeX + 11 && y >= sci.homeY - 18 && y <= sci.homeY + 6)
+) {
+triggerLabRumorOnGift(sci.giftId);
+return;
+}
+}
+return;
+}
+if (state.phase === 'TURN_ACTIVE' && state.activeScientistId === 0) {
+for (let i = 0; i < TABLE_SLOTS.length; i++) {
+const p = TABLE_SLOTS[i];
+const gift = state.gifts.find(g => g.slotIdx === i && !g.opened);
+if (gift && x >= p.x - 3 && x <= p.x + 17 && y >= p.y - 3 && y <= p.y + 16) {
+performUnwrap(0, i);
+return;
+}
+}
+const stealables = getStealableGifts(0, false);
+for (const g of stealables) {
+const owner = getSci(g.ownerId);
+const gx = owner.homeX + owner.giftDx;
+const gy = owner.homeY + owner.giftDy - 10;
+if (
+(x >= gx - 5 && x <= gx + 19 && y >= gy - 5 && y <= gy + 19) ||
+(x >= owner.homeX - 11 && x <= owner.homeX + 11 && y >= owner.homeY - 18 && y <= owner.homeY + 6)
+) {
+attemptSteal(0, g.id, false);
+return;
+}
+}
+}
+if (state.phase === 'FINAL_SWAP' && state.activeScientistId === 0) {
+const swapTargets = getStealableGifts(0, true);
+for (const g of swapTargets) {
+const owner = getSci(g.ownerId);
+const gx = owner.homeX + owner.giftDx;
+const gy = owner.homeY + owner.giftDy - 10;
+if (
+(x >= gx - 5 && x <= gx + 19 && y >= gy - 5 && y <= gy + 19) ||
+(x >= owner.homeX - 11 && x <= owner.homeX + 11 && y >= owner.homeY - 18 && y <= owner.homeY + 6)
+) {
+attemptSteal(0, g.id, true);
+return;
+}
+}
+}
+});
+window.addEventListener('keydown', (e) => {
+if (state.phase === 'REBUTTAL' && (e.code === 'Space' || e.code === 'Enter')) {
+e.preventDefault();
+resolveRebuttal(true);
+}
+});
+function renderHUD() {
+const phaseLabels = {
+TITLE: 'TITLE SCREEN',
+DRAW: 'TURN DRAW',
+RECON: `BIO-SCAN (${state.scansLeft} LEFT)`,
+TURN_ACTIVE: `TURN #${Math.min(6, state.currentTurnSlot + 1)} OF 6`,
+ANIMATING: 'PARTY ACTION',
+REBUTTAL: 'PEER REVIEW!',
+FINAL_SWAP: '#1 FINAL SWAP',
+RESULTS: 'PARTY COMPLETE',
+};
+document.getElementById('phaseBadge').textContent = phaseLabels[state.phase] || state.phase;
+document.getElementById('hudShield').textContent = `🛡 Rebuttal: ${state.rebuttalsLeft}`;
+document.getElementById('hudRumor').textContent = `💬 Rumor: ${state.rumorsLeft}`;
+document.getElementById('hudGiftsLeft').textContent = `🎁 Table: ${getUnopenedGifts().length}`;
+const cozy = getGiftById('cozy_toes');
+const cozyBadge = document.getElementById('cozyStatusBadge');
+if (cozy && cozy.opened && cozy.ownerId !== null) {
+const owner = getSci(cozy.ownerId);
+cozyBadge.textContent = cozy.locked
+? `🧦 Locked: ${owner.isPlayer ? 'YOU!' : owner.short}`
+: `🧦 ${owner.isPlayer ? 'YOU' : owner.short} (${cozy.steals}/3)`;
+} else if (cozy && cozy.scanned) {
+cozyBadge.textContent = `🧦 Detected: Gift #${cozy.slotIdx + 1}!`;
+} else {
+cozyBadge.textContent = '🧦 Cozy Toes: Hidden';
+}
+const turnEl = document.getElementById('turnIndicator');
+const msgEl = document.getElementById('statusMessage');
+if (state.phase === 'TITLE') {
+turnEl.textContent = 'LAB PARTY';
+msgEl.textContent = 'Choose your biologist persona and infiltrate the White Elephant exchange!';
+} else if (state.phase === 'DRAW') {
+turnEl.textContent = 'TUBE DRAW';
+msgEl.textContent = state.playerDrawRank
+? `You drew Turn #${state.playerDrawRank}! Ready to calibrate the thermal bio-scanner.`
+: 'Click any centrifuge tube on screen (or pick below) to draw your turn order.';
+} else if (state.phase === 'RECON') {
+turnEl.textContent = `SCAN ${3 - state.scansLeft}/3`;
+msgEl.textContent = 'Click wrapped gifts on the table to scan for 37°C warmth & fluorescence!';
+} else if (state.phase === 'TURN_ACTIVE') {
+const active = getSci(state.activeScientistId);
+turnEl.textContent = active.isPlayer ? 'YOUR TURN' : `${active.short}'S TURN`;
+msgEl.textContent = active.isPlayer
+? (state.rumorMode ? 'Click a rival’s unlocked gift to spread a juicy Lab Rumor!' : 'Click a wrapped gift to UNWRAP, or steal an unlocked gift!')
+: `${active.name} is eyeing the holiday gift table...`;
+} else if (state.phase === 'FINAL_SWAP') {
+const active = getSci(state.activeScientistId);
+turnEl.textContent = '#1 SWAP';
+msgEl.textContent = active.isPlayer
+? 'You drew #1! Swap with ANY unlocked gift or keep yours to end the party!'
+: `${active.name} (#1) is contemplating the Final Swap...`;
+} else if (state.phase === 'RESULTS') {
+turnEl.textContent = 'FINALE';
+const pg = getGiftById(getSci(0).giftId);
+msgEl.textContent = pg && pg.id === 'cozy_toes'
+? 'MISSION COMPLETE! Your toes achieved 37°C Thermophile Homeostasis!'
+: `Exchange over! You finished with ${pg ? pg.name : 'holiday spirit'}.`;
+}
+}
+function renderActionDeck() {
+const deck = document.getElementById('actionDeck');
+deck.innerHTML = '';
+if (state.phase === 'TITLE') {
+const wrap = document.createElement('div');
+wrap.className = 'space-y-3';
+wrap.innerHTML = `
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div>
+<h2 class="retro-font text-xs font-bold uppercase tracking-wider">Choose Your Scientist</h2>
+<p class="text-xs text-[var(--muted-foreground)]">Mission: End the White Elephant party holding the legendary Thermophile Cozy Toes!</p>
+</div>
+<button id="btnStartParty" type="button" class="pixel-btn pulse-cta retro-font text-xs font-bold px-4 py-2 rounded bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+▶ ENTER PARTY
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="presetGrid"></div>
+`;
+deck.appendChild(wrap);
+const grid = wrap.querySelector('#presetGrid');
+PLAYER_PRESETS.forEach((p, idx) => {
+const btn = document.createElement('button');
+btn.type = 'button';
+const active = state.selectedPreset === idx;
+btn.className = `text-left p-2.5 rounded border cursor-pointer transition text-xs ${
+active
+? 'border-[var(--primary)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold'
+: 'border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]'
+}`;
+btn.innerHTML = `
+<div class="retro-font font-bold">${p.name}</div>
+<div class="text-xs text-[var(--muted-foreground)] mt-0.5">${idx === 0 ? 'Santa Hat · Cryo Scarf' : idx === 1 ? 'Gold Specs · Holly Coat' : 'Cobalt Coat · Cozy Pink'}</div>
+`;
+btn.addEventListener('click', () => {
+audio.playBlip(520 + idx * 80);
+state.selectedPreset = idx;
+initParty();
+state.phase = 'TITLE';
+updateAllUI();
+});
+grid.appendChild(btn);
+});
+wrap.querySelector('#btnStartParty').addEventListener('click', () => startNewParty(true));
+return;
+}
+if (state.phase === 'DRAW') {
+const wrap = document.createElement('div');
+wrap.className = 'space-y-2.5';
+if (state.playerDrawRank === null) {
+wrap.innerHTML = `
+<div class="flex items-center justify-between">
+<span class="retro-font text-xs font-bold uppercase">Pick a Centrifuge Tube (#1–#6)</span>
+<span class="text-xs text-[var(--muted-foreground)]">Determines turn order</span>
+</div>
+<div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="tubeButtons"></div>
+`;
+deck.appendChild(wrap);
+const tb = wrap.querySelector('#tubeButtons');
+for (let i = 0; i < 6; i++) {
+const b = document.createElement('button');
+b.type = 'button';
+b.className = 'pixel-btn retro-font text-xs py-2 px-2 rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer';
+b.textContent = `Tube ${i + 1}`;
+b.addEventListener('click', () => pickCentrifugeTube(i));
+tb.appendChild(b);
+}
+} else {
+const tip = state.playerDrawRank === 1
+? 'Turn #1 Perk: First unwrap + you get the Final Swap at the very end!'
+: state.playerDrawRank === 6
+? 'Turn #6 Perk: Watch the entire lab reveal gifts before making your move!'
+: `Turn #${state.playerDrawRank}: Prime position to swoop in and Cryo-Lock hot gifts!`;
+wrap.innerHTML = `
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="text-xs">
+<strong class="retro-font text-[var(--foreground)]">You drew Turn #${state.playerDrawRank}!</strong>
+<p class="text-[var(--muted-foreground)] mt-0.5">${tip}</p>
+</div>
+<button id="btnGoRecon" type="button" class="pixel-btn pulse-cta retro-font text-xs font-bold px-4 py-2 rounded bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+🔬 START BIO-SCANNER
+</button>
+</div>
+`;
+deck.appendChild(wrap);
+wrap.querySelector('#btnGoRecon').addEventListener('click', beginReconPhase);
+}
+return;
+}
+if (state.phase === 'RECON') {
+const wrap = document.createElement('div');
+wrap.className = 'space-y-2.5';
+wrap.innerHTML = `
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div>
+<span class="retro-font text-xs font-bold uppercase">Thermal Bio-Scanner · ${state.scansLeft} Charges Left</span>
+<p class="text-xs text-[var(--muted-foreground)]">Tap any wrapped gift on the table (or below) to detect 37°C warmth!</p>
+</div>
+<button id="btnSkipRecon" type="button" class="pixel-btn retro-font text-xs px-3 py-1.5 rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">
+Start Party →
+</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" id="scanGrid"></div>
+`;
+deck.appendChild(wrap);
+const grid = wrap.querySelector('#scanGrid');
+state.gifts.forEach((g) => {
+const b = document.createElement('button');
+b.type = 'button';
+b.disabled = g.scanned || state.scansLeft <= 0;
+b.className = `pixel-btn retro-font text-xs py-1.5 px-2 rounded border text-left cursor-pointer ${
+g.scanned
+? 'border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]'
+: 'border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]'
+}`;
+b.innerHTML = g.scanned
+? `<span class="font-bold">#${g.slotIdx + 1}:</span> ${g.scanTag}`
+: `🔬 Scan Gift #${g.slotIdx + 1}`;
+b.addEventListener('click', () => scanTableGift(g.slotIdx));
+grid.appendChild(b);
+});
+wrap.querySelector('#btnSkipRecon').addEventListener('click', startExchangeTurns);
+return;
+}
+if (state.phase === 'TURN_ACTIVE' && state.activeScientistId === 0) {
+const unopened = getUnopenedGifts();
+const stealables = getStealableGifts(0, false);
+const wrap = document.createElement('div');
+wrap.className = 'space-y-2.5';
+const header = document.createElement('div');
+header.className = 'flex flex-wrap items-center justify-between gap-2';
+header.innerHTML = `
+<span class="retro-font text-xs font-bold uppercase">Your Turn! Choose a Move</span>
+<div class="flex items-center gap-1.5">
+${state.rumorsLeft > 0 && state.gifts.some(g => g.opened && !g.locked && g.ownerId !== 0)
+? `<button id="btnToggleRumor" type="button" class="pixel-btn retro-font text-xs px-2.5 py-1 rounded border cursor-pointer ${
+state.rumorMode
+? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+: 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border-[var(--border)]'
+}">💬 ${state.rumorMode ? 'Cancel Rumor' : 'Spread Lab Rumor (1)'}</button>`
+: ''
+}
+</div>
+`;
+wrap.appendChild(header);
+if (state.rumorMode) {
+const rumorBox = document.createElement('div');
+rumorBox.className = 'space-y-1.5';
+rumorBox.innerHTML = `<p class="text-xs text-[var(--muted-foreground)]">Pick a rival's unlocked gift to HYPE — the next AI will be strongly tempted to steal it!</p>`;
+const rGrid = document.createElement('div');
+rGrid.className = 'flex flex-wrap gap-1.5';
+state.gifts.filter(g => g.opened && !g.locked && g.ownerId !== 0).forEach(g => {
+const owner = getSci(g.ownerId);
+const b = document.createElement('button');
+b.type = 'button';
+b.className = 'pixel-btn retro-font text-xs px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer';
+b.textContent = `💬 Hype ${owner.short}'s ${g.shortName}`;
+b.addEventListener('click', () => triggerLabRumorOnGift(g.id));
+rGrid.appendChild(b);
+});
+rumorBox.appendChild(rGrid);
+wrap.appendChild(rumorBox);
+} else {
+if (unopened.length > 0) {
+const uRow = document.createElement('div');
+uRow.className = 'space-y-1';
+uRow.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] font-medium">Unwrap a Mystery Gift from the Table:</div>`;
+const uGrid = document.createElement('div');
+uGrid.className = 'flex flex-wrap gap-1.5';
+unopened.forEach(g => {
+const b = document.createElement('button');
+b.type = 'button';
+b.className = 'pixel-btn retro-font text-xs px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer';
+b.textContent = g.scanned ? `🎁 #${g.slotIdx + 1} (${g.scanTag})` : `🎁 Gift #${g.slotIdx + 1}`;
+b.addEventListener('click', () => performUnwrap(0, g.slotIdx));
+uGrid.appendChild(b);
+});
+uRow.appendChild(uGrid);
+wrap.appendChild(uRow);
+}
+if (stealables.length > 0) {
+const sRow = document.createElement('div');
+sRow.className = 'space-y-1 pt-1 border-t border-[var(--border)]';
+sRow.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] font-medium">Or STEAL an Opened Gift (3rd steal Cryo-Locks it!):</div>`;
+const sGrid = document.createElement('div');
+sGrid.className = 'flex flex-wrap gap-1.5';
+stealables.forEach(g => {
+const owner = getSci(g.ownerId);
+const willLock = g.steals === 2;
+const b = document.createElement('button');
+b.type = 'button';
+b.className = `pixel-btn retro-font text-xs px-2.5 py-1.5 rounded border cursor-pointer ${
+g.id === 'cozy_toes'
+? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold'
+: 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'
+}`;
+b.textContent = `⚡ Steal ${g.shortName} (${owner.short} · ${g.steals}/3${willLock ? ' ❄LOCK!' : ''})`;
+b.addEventListener('click', () => attemptSteal(0, g.id, false));
+sGrid.appendChild(b);
+});
+sRow.appendChild(sGrid);
+wrap.appendChild(sRow);
+}
+}
+deck.appendChild(wrap);
+const rBtn = wrap.querySelector('#btnToggleRumor');
+if (rBtn) {
+rBtn.addEventListener('click', () => {
+audio.playBlip(640);
+state.rumorMode = !state.rumorMode;
+updateAllUI();
+});
+}
+return;
+}
+if (state.phase === 'FINAL_SWAP' && state.activeScientistId === 0) {
+const myGift = getGiftById(getSci(0).giftId);
+const swapTargets = getStealableGifts(0, true);
+const wrap = document.createElement('div');
+wrap.className = 'space-y-2.5';
+wrap.innerHTML = `
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div>
+<span class="retro-font text-xs font-bold uppercase">★ #1 Final Swap Privilege!</span>
+<p class="text-xs text-[var(--muted-foreground)]">Keep your ${myGift ? myGift.name : 'gift'} OR force a final 1-for-1 swap with any unlocked gift!</p>
+</div>
+<button id="btnKeepFinal" type="button" class="pixel-btn retro-font text-xs font-bold px-3.5 py-1.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+✓ Keep ${myGift ? myGift.shortName : 'Mine'}
+</button>
+</div>
+<div class="flex flex-wrap gap-1.5" id="swapGrid"></div>
+`;
+deck.appendChild(wrap);
+const sGrid = wrap.querySelector('#swapGrid');
+swapTargets.forEach(g => {
+const owner = getSci(g.ownerId);
+const b = document.createElement('button');
+b.type = 'button';
+b.className = `pixel-btn retro-font text-xs px-2.5 py-1.5 rounded border cursor-pointer ${
+g.id === 'cozy_toes'
+? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold'
+: 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'
+}`;
+b.textContent = `⇄ Swap for ${g.shortName} (${owner.short})`;
+b.addEventListener('click', () => attemptSteal(0, g.id, true));
+sGrid.appendChild(b);
+});
+wrap.querySelector('#btnKeepFinal').addEventListener('click', () => {
+audio.playBlip(680);
+addLog(`You kept your ${myGift ? myGift.name : 'gift'} and closed out the Final Swap!`, 'accent');
+finishParty();
+});
+return;
+}
+if (state.phase === 'RESULTS') {
+const myGift = getGiftById(getSci(0).giftId);
+const wonCozy = myGift && myGift.id === 'cozy_toes';
+const title = wonCozy
+? '🏆 OPERATION COZY TOES: TOTAL VICTORY!'
+: myGift && myGift.cozy >= 70
+? '✨ HOMEOSTASIS ACHIEVED!'
+: myGift && myGift.tier === 'gag'
+? '🧪 IG NOBEL CONSOLATION AWARD!'
+: '🎁 HOLIDAY LAB EXCHANGE COMPLETE!';
+const biggestThief = state.scientists.slice().sort((a, b) => b.stealsCount - a.stealsCount)[0];
+const cozyOwner = getGiftById('cozy_toes')?.ownerId;
+const cozyHolderName = cozyOwner !== null && cozyOwner !== undefined ? getSci(cozyOwner).name : 'Still Wrapped!';
+const wrap = document.createElement('div');
+wrap.className = 'space-y-3';
+wrap.innerHTML = `
+<div class="flex flex-wrap items-start justify-between gap-2">
+<div>
+<h2 class="retro-font text-sm font-bold">${title}</h2>
+<p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+Final Gift: <strong class="text-[var(--foreground)]">${myGift ? myGift.name : 'None'}</strong>
+(${myGift ? (myGift.cozy >= 0 ? '+' : '') + myGift.cozy : 0} Cozy) — ${myGift ? myGift.desc : ''}
+</p>
+</div>
+<button id="btnPlayAgain" type="button" class="pixel-btn pulse-cta retro-font text-xs font-bold px-4 py-2 rounded bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+↺ PLAY AGAIN
+</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+<div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]">
+<div class="text-[var(--muted-foreground)]">Cozy Toes Winner</div>
+<div class="retro-font font-bold mt-0.5 truncate">${cozyHolderName}</div>
+</div>
+<div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]">
+<div class="text-[var(--muted-foreground)]">Your Steals</div>
+<div class="retro-font font-bold mt-0.5">${state.stats.stealsMade} Yoinks</div>
+</div>
+<div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]">
+<div class="text-[var(--muted-foreground)]">Rebuttals Landed</div>
+<div class="retro-font font-bold mt-0.5">${state.stats.stealsBlocked} Blocked</div>
+</div>
+<div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]">
+<div class="text-[var(--muted-foreground)]">Lab Menace</div>
+<div class="retro-font font-bold mt-0.5 truncate">${biggestThief.name} (${biggestThief.stealsCount})</div>
+</div>
+</div>
+`;
+deck.appendChild(wrap);
+wrap.querySelector('#btnPlayAgain').addEventListener('click', () => startNewParty(true));
+return;
+}
+const active = getSci(state.activeScientistId);
+const waitBox = document.createElement('div');
+waitBox.className = 'flex flex-wrap items-center justify-between gap-2 text-xs';
+waitBox.innerHTML = `
+<div class="text-[var(--muted-foreground)]">
+<span class="retro-font font-bold text-[var(--foreground)]">${active ? active.name : 'Breakroom'}</span> is taking their move...
+</div>
+${state.rumorsLeft > 0 && state.phase === 'TURN_ACTIVE' && state.gifts.some(g => g.opened && !g.locked && g.ownerId !== 0)
+? `<span class="text-[var(--muted-foreground)]">Tip: Save your 💬 Lab Rumor or 🛡 Rebuttal for the Cozy Toes!</span>`
+: `<span class="retro-font text-[var(--muted-foreground)]">Watching party...</span>`
+}
+`;
+deck.appendChild(waitBox);
+}
+function renderRoster() {
+const list = document.getElementById('rosterList');
+list.innerHTML = '';
+const ordered = state.turnOrder.length === 6
+? state.turnOrder.map(id => getSci(id))
+: state.scientists;
+ordered.forEach((sci) => {
+const gift = sci.giftId ? getGiftById(sci.giftId) : null;
+const isActive = (state.phase === 'TURN_ACTIVE' || state.phase === 'FINAL_SWAP') && state.activeScientistId === sci.id;
+const card = document.createElement('div');
+card.className = `p-2 rounded border text-xs transition ${
+isActive
+? 'border-[var(--primary)] bg-[var(--secondary)]'
+: 'border-[var(--border)] bg-[var(--background)]'
+}`;
+const lockStr = !gift ? '—'
+: gift.locked ? '❄ LOCKED'
+: `${'●'.repeat(gift.steals)}${'○'.repeat(3 - gift.steals)}`;
+card.innerHTML = `
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="retro-font px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">
+${sci.drawNum ? '#' + sci.drawNum : '·'}
+</span>
+<span class="font-semibold truncate ${sci.isPlayer ? 'text-[var(--primary)]' : 'text-[var(--foreground)]'}">
+${sci.name}${sci.isPlayer ? ' (You)' : ''}
+</span>
+</div>
+<span class="retro-font text-xs shrink-0 text-[var(--muted-foreground)]">${lockStr}</span>
+</div>
+<div class="mt-1 flex items-center justify-between gap-2 text-[var(--muted-foreground)]">
+<span class="truncate">${gift ? `${gift.id === 'cozy_toes' ? '🧦 ' : '🎁 '}${gift.name}` : 'No gift yet'}</span>
+${gift ? `<span class="retro-font shrink-0 font-semibold text-[var(--foreground)]">${gift.cozy >= 0 ? '+' : ''}${gift.cozy}</span>` : ''}
+</div>
+`;
+list.appendChild(card);
+});
+}
+function renderLog() {
+const el = document.getElementById('eventLog');
+el.innerHTML = '';
+state.logs.forEach((entry) => {
+const row = document.createElement('div');
+const borderCol = entry.tone === 'gold' ? 'border-l-[#f4c542]'
+: entry.tone === 'cryo' ? 'border-l-[#5ce1e6]'
+: entry.tone === 'warn' ? 'border-l-[#e03c4b]'
+: entry.tone === 'accent' ? 'border-l-[#2ea85a]'
+: 'border-l-[var(--border)]';
+row.className = `pl-2 py-1 border-l-2 ${borderCol} text-[var(--foreground)] leading-snug`;
+row.textContent = entry.text;
+el.appendChild(row);
+});
+}
+function updateAllUI() {
+renderHUD();
+renderActionDeck();
+renderRoster();
+renderLog();
+}
+document.getElementById('btnAudio').addEventListener('click', (e) => {
+const on = audio.toggle();
+e.currentTarget.textContent = on ? '♪ AUDIO: ON' : '♪ AUDIO: OFF';
+});
+document.getElementById('btnSpeed').addEventListener('click', (e) => {
+state.speedMult = state.speedMult === 1 ? 2 : 1;
+audio.playBlip(state.speedMult === 2 ? 780 : 520);
+e.currentTarget.textContent = `${state.speedMult}x SPD`;
+});
+document.getElementById('btnRules').addEventListener('click', () => {
+audio.playBlip(600);
+document.getElementById('rulesPanel').classList.toggle('hidden');
+});
+document.getElementById('btnCloseRules').addEventListener('click', () => {
+document.getElementById('rulesPanel').classList.add('hidden');
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+audio.playBlip(440);
+startNewParty(false);
+});
+document.getElementById('btnRebutNow').addEventListener('click', () => resolveRebuttal(true));
+document.getElementById('btnAllowSteal').addEventListener('click', () => resolveRebuttal(false));
+window.addEventListener('themechange', () => {
+renderHeaderLogo();
+updateAllUI();
+});
+renderHeaderLogo();
+startNewParty(false);
+requestAnimationFrame(renderFrame);
+})();
+</script>
+</body>
+</html>
